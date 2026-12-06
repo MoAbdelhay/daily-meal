@@ -1,0 +1,12 @@
+{
+  "appId": "com.dailymeal.app",
+  "appName": "Daily Meal",
+  "webDir": "www",
+  "backgroundColor": "#FFF3DC",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "scrollEnabled": true },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "LIGHT", "initialViewportFitValueHint": "cover" },
+    "SplashScreen": { "launchAutoHide": false, "launchShowDuration": 3000, "backgroundColor": "#F26A4B", "showSpinner": false }
+  }
+}

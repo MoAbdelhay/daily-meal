@@ -1,0 +1,177 @@
+/* Cook Mode scene animations. All transforms use SVG viewBox coordinates (240 × 180). */
+.scene { width: 100%; height: 100%; overflow: visible; }
+.scene * { transform-box: view-box; }
+.an-shadow { fill: rgba(80, 40, 20, 0.12); }
+
+/* Shared flame */
+.an-flame path { transform-origin: 120px 176px; animation: flicker 0.5s ease-in-out infinite alternate; }
+.an-flame path:nth-child(2) { animation-delay: -0.2s; animation-duration: 0.42s; }
+.an-flame path:nth-child(3) { animation-delay: -0.1s; animation-duration: 0.36s; }
+@keyframes flicker { from { transform: scaleY(0.82) scaleX(1.05); } to { transform: scaleY(1.12) scaleX(0.95); } }
+
+/* Shared steam */
+.an-steam path { fill: none; stroke: #CDBFB6; stroke-width: 4.5; stroke-linecap: round; opacity: 0; animation: steam 2.4s ease-out infinite; }
+.an-steam.small path { stroke-width: 3.5; }
+.an-steam .st2 { animation-delay: 0.8s; }
+.an-steam .st3 { animation-delay: 1.6s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-24px); } }
+
+/* Chop */
+.an-knife { transform-origin: 220px 92px; animation: chop 0.9s cubic-bezier(.5, 0, .5, 1) infinite; }
+@keyframes chop {
+  0%, 100% { transform: translateY(-6px) rotate(-9deg); }
+  45%, 55% { transform: translateY(16px) rotate(0deg); }
+}
+.an-piece { animation: slide-piece 2.7s ease-in-out infinite; }
+.an-piece.p2 { animation-delay: 0.9s; }
+.an-piece.p3 { animation-delay: 1.8s; }
+@keyframes slide-piece { 0%, 30% { transform: translateX(-14px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateX(18px); opacity: 1; } }
+.an-sparks { opacity: 0; animation: spark 0.9s infinite; transform-origin: 122px 114px; }
+@keyframes spark { 0%, 44% { opacity: 0; transform: scale(0.6); } 52% { opacity: 1; transform: scale(1.1); } 64%, 100% { opacity: 0; } }
+
+/* Whisk */
+.an-whisk { transform-origin: 120px 10px; animation: whisk 0.45s ease-in-out infinite alternate; }
+@keyframes whisk { from { transform: rotate(-24deg) translateX(-6px); } to { transform: rotate(24deg) translateX(6px); } }
+.an-froth { transform-origin: 120px 99px; animation: froth 0.9s ease-in-out infinite alternate; }
+@keyframes froth { from { transform: scaleX(0.97); } to { transform: scaleX(1.02) scaleY(1.3); } }
+.an-drop { opacity: 0; animation: pop 1.2s ease-out infinite; }
+.an-drop.d2 { animation-delay: 0.4s; }
+.an-drop.d3 { animation-delay: 0.8s; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+
+/* Blend */
+.an-vibrate { animation: vibrate 0.14s ease-in-out infinite alternate; }
+@keyframes vibrate { from { transform: translate(-0.5px, 0.3px); } to { transform: translate(0.5px, -0.3px); } }
+.an-blade { transform-origin: 120px 122px; animation: spin 0.25s linear infinite; }
+.an-vortex { transform-origin: 120px 104px; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.an-liquid { animation: wave 1.2s linear infinite; }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+
+/* Knead */
+/* Dough sits on the board (bottom y=124); the pin's bottom follows the dough's top as it flattens. */
+.an-dough { transform-origin: 120px 124px; animation: squash 1.6s ease-in-out infinite; }
+@keyframes squash { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.3, 0.62); } }
+.an-pin { animation: roll 1.6s ease-in-out infinite; }
+@keyframes roll { 0%, 100% { transform: translate(-22px, 0); } 50% { transform: translate(22px, 10.6px); } }
+.an-pin .pin-body { transform-box: fill-box; transform-origin: center; }
+.an-flour circle { animation: float 3s ease-in-out infinite alternate; }
+.an-flour circle:nth-child(2) { animation-delay: -1s; }
+.an-flour circle:nth-child(3) { animation-delay: -2s; }
+@keyframes float { from { transform: translate(0, 0); opacity: 0.4; } to { transform: translate(6px, -10px); opacity: 1; } }
+
+/* Bake */
+.an-glow { animation: glow 2s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.25; } to { opacity: 0.65; } }
+.an-coil { animation: coil 1s ease-in-out infinite alternate; }
+@keyframes coil { from { stroke: #C8401F; } to { stroke: #FF7A45; } }
+.an-rise { transform-origin: 120px 132px; animation: rise 3s ease-in-out infinite alternate; }
+@keyframes rise { from { transform: scaleY(0.72); } to { transform: scaleY(1.06); } }
+.an-heat path { animation: steam 1.8s ease-out infinite; }
+.an-heat path:nth-child(2) { animation-delay: 0.9s; }
+.an-dial { transform-origin: 64px 37px; animation: spin 6s linear infinite; }
+
+/* Grill */
+.an-flames path { animation: flicker 0.45s ease-in-out infinite alternate; }
+.an-flames .f1 { transform-origin: 70px 130px; }
+.an-flames .f2 { transform-origin: 120px 130px; animation-delay: -0.2s; }
+.an-flames .f3 { transform-origin: 170px 130px; animation-delay: -0.1s; }
+.an-steak { animation: sizzle-hop 1.8s ease-in-out infinite; }
+@keyframes sizzle-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-5px); } 90% { transform: translateY(0); } }
+.an-smoke circle { opacity: 0; animation: smoke 3s ease-out infinite; }
+.an-smoke .s1 { transform-origin: 98px 70px; }
+.an-smoke .s2 { transform-origin: 124px 62px; animation-delay: 1s; }
+.an-smoke .s3 { transform-origin: 146px 72px; animation-delay: 2s; }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(14px) scale(0.5); } 30% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-40px) scale(1.6); } }
+
+/* Fry */
+.an-pan { transform-origin: 110px 122px; animation: shake 1.2s ease-in-out infinite; }
+@keyframes shake { 0%, 100% { transform: rotate(0deg) translateX(0); } 20% { transform: rotate(-3deg) translateX(-4px); } 40% { transform: rotate(2deg) translateX(4px); } 60% { transform: rotate(0deg); } }
+.an-food > * { animation: hop 1.2s ease-in-out infinite; }
+.an-food .fd1 { transform-origin: 84px 110px; }
+.an-food .fd2 { transform-origin: 109px 107px; animation-delay: 0.15s; }
+.an-food .fd3 { transform-origin: 132px 110px; animation-delay: 0.3s; }
+.an-food .fd4 { transform-origin: 123px 113px; animation-delay: 0.45s; }
+@keyframes hop { 0%, 40%, 100% { transform: translateY(0) rotate(0deg); } 20% { transform: translateY(-11px) rotate(35deg); } }
+.an-sizzle { animation: sizzle 0.9s ease-in-out infinite alternate; }
+@keyframes sizzle { from { opacity: 0.2; transform: translateY(2px); } to { opacity: 1; transform: translateY(-2px); } }
+.an-oil { animation: glow 0.8s ease-in-out infinite alternate; }
+
+/* Boil */
+/* Each bubble scales around its own centre (not the scene's corner). */
+.an-bubbles circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bubble 1.4s ease-in infinite; }
+.an-bubbles .b2 { animation-delay: 0.35s; }
+.an-bubbles .b3 { animation-delay: 0.7s; }
+.an-bubbles .b4 { animation-delay: 1.05s; }
+@keyframes bubble { 0% { opacity: 0; transform: translateY(4px) scale(0.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px) scale(1.2); } }
+
+/* Mix */
+.an-spoon { transform-origin: 120px 10px; animation: stir 1.6s ease-in-out infinite; }
+@keyframes stir {
+  0%   { transform: translate(-30px, 0) rotate(8deg); }
+  25%  { transform: translate(0, 5px) rotate(0deg); }
+  50%  { transform: translate(30px, 0) rotate(-8deg); }
+  75%  { transform: translate(0, -5px) rotate(0deg); }
+  100% { transform: translate(-30px, 0) rotate(8deg); }
+}
+.an-swirl { transform-origin: 0 0; transform-box: view-box; animation: spin 1.6s linear infinite; }
+
+/* Pour */
+.an-jug { transform-origin: 86px 100px; animation: tilt 3s ease-in-out infinite; }
+@keyframes tilt { 0%, 100% { transform: rotate(0deg); } 25%, 70% { transform: rotate(32deg); } }
+.an-stream { opacity: 0; animation: stream 3s linear infinite; }
+@keyframes stream {
+  0%, 22% { opacity: 0; stroke-dashoffset: 0; }
+  28%, 66% { opacity: 1; }
+  70%, 100% { opacity: 0; stroke-dashoffset: -72; }
+}
+.an-fill { transform-origin: 140px 134px; animation: fill-up 3s ease-in-out infinite; }
+@keyframes fill-up { 0%, 25% { transform: scale(0.5, 0.6); } 70%, 100% { transform: scale(1, 1.6) translateY(-3px); } }
+
+/* Season */
+.an-shaker { transform-origin: 120px 40px; animation: shaker 0.5s ease-in-out infinite alternate; }
+@keyframes shaker { from { transform: translateY(-4px) rotate(-8deg); } to { transform: translateY(6px) rotate(8deg); } }
+.an-grains circle { opacity: 0; animation: fall 1s linear infinite; }
+.an-grains .g1 { animation-delay: 0s; }   .an-grains .g2 { animation-delay: 0.17s; }
+.an-grains .g3 { animation-delay: 0.33s; } .an-grains .g4 { animation-delay: 0.5s; }
+.an-grains .g5 { animation-delay: 0.67s; } .an-grains .g6 { animation-delay: 0.83s; }
+@keyframes fall { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0.2; transform: translate(var(--dx, 0), 66px); } }
+.an-grains .g1 { --dx: -14px; } .an-grains .g3 { --dx: 12px; } .an-grains .g4 { --dx: -6px; } .an-grains .g5 { --dx: 8px; }
+
+/* Chill */
+.an-snow text { font-size: 18px; fill: #8FCDE8; animation: snow 3.2s linear infinite; }
+.an-snow .sn2 { animation-delay: 0.8s; } .an-snow .sn3 { animation-delay: 1.6s; } .an-snow .sn4 { animation-delay: 2.4s; }
+@keyframes snow { 0% { opacity: 0; transform: translateY(-10px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(70px); } }
+.an-hand { transform-origin: 0 0; animation: spin 2.4s linear infinite; }
+
+/* Serve */
+.an-cloche { transform-origin: 190px 140px; animation: reveal 3.2s ease-in-out infinite; }
+@keyframes reveal { 0%, 15%, 100% { transform: translate(0, 0) rotate(0); } 40%, 80% { transform: translate(6px, -28px) rotate(10deg); } }
+.an-sparkle path { animation: twinkle 1.6s ease-in-out infinite; }
+.an-sparkle .sp1 { transform-origin: 44px 74px; } .an-sparkle .sp2 { transform-origin: 199px 59px; animation-delay: 0.5s; }
+.an-sparkle .sp3 { transform-origin: 191px 122px; animation-delay: 1s; }
+@keyframes twinkle { 0%, 100% { transform: scale(0.3) rotate(0); opacity: 0.2; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- 1950s Atomic Age styling ---------- */
+.scene .o { stroke: #2B2D42; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }
+.scene .an-shadow { fill: rgba(43, 45, 66, 0.14); }
+.scene .an-steam path { stroke: #2B2D42; stroke-width: 3px; opacity: 0; }
+.scene .an-snow text { fill: #1B998B; }
+
+/* Backdrop: spinning atom, rotating Sputnik, blinking stars ("on twos" steps), drifting boomerangs */
+.atomic .atom-spin { transform-box: fill-box; transform-origin: center; animation: spin 5s linear infinite; }
+.atomic .sputnik { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite reverse; }
+.atomic .twinkle { transform-box: fill-box; transform-origin: center; animation: atomic-twinkle 1.8s ease-in-out infinite alternate; }
+.atomic .twinkle.t2 { animation-delay: -0.9s; }
+@keyframes atomic-twinkle { from { transform: scale(0.7) rotate(0deg); opacity: 0.6; } to { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+.atomic .boom { transform-box: fill-box; transform-origin: center; animation: boom-drift 6s ease-in-out infinite alternate; }
+.atomic .boom.b2 { animation-delay: -3s; }
+@keyframes boom-drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(4px, 3px) rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .atomic * { animation: none !important; }
+}

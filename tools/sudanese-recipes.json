@@ -1,0 +1,613 @@
+[
+ {
+  "id": "sudanese-ful",
+  "name": "Ful Sudani (Sudanese Fava Beans)",
+  "emoji": "🫘",
+  "time": 20,
+  "category": "Breakfast",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ful_medames_%28arabic_meal%29.jpg/500px-Ful_medames_%28arabic_meal%29.jpg",
+  "ingredients": [
+   {
+    "n": "fava bean",
+    "t": "2 cans (800 g) fava beans, with their liquid"
+   },
+   {
+    "n": "sesame oil",
+    "t": "3 tbsp sesame oil"
+   },
+   {
+    "n": "cumin",
+    "t": "1 tsp ground cumin"
+   },
+   {
+    "n": "feta",
+    "t": "100 g white cheese (jibna) or feta, crumbled"
+   },
+   {
+    "n": "tomato",
+    "t": "2 tomatoes, diced"
+   },
+   {
+    "n": "onion",
+    "t": "1 small onion, finely chopped"
+   },
+   {
+    "n": "green chili",
+    "t": "1 green chili, chopped"
+   },
+   {
+    "n": "lime",
+    "t": "Juice of 1 lime"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   },
+   {
+    "n": "bread",
+    "t": "4 pieces bread, to serve"
+   }
+  ],
+  "steps": [
+   "Warm the fava beans with their liquid in a saucepan over medium heat for 10 minutes.",
+   "Mash the beans roughly with a wooden spoon or masher, leaving some texture.",
+   "Season with cumin, salt and lime juice, then stir in most of the sesame oil.",
+   "Spoon into bowls and top with tomato, onion, green chili and crumbled white cheese.",
+   "Drizzle with the rest of the sesame oil and serve hot with bread."
+  ],
+  "servings": 4
+ },
+ {
+  "id": "sudanese-kisra",
+  "name": "Kisra (Sudanese Sorghum Flatbread)",
+  "emoji": "🫓",
+  "time": 40,
+  "category": "Bread",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Kisra_maker.jpeg/500px-Kisra_maker.jpeg",
+  "ingredients": [
+   {
+    "n": "sorghum flour",
+    "t": "2 cups (240 g) sorghum flour"
+   },
+   {
+    "n": "flour",
+    "t": "½ cup (60 g) plain flour"
+   },
+   {
+    "n": "water",
+    "t": "3 cups (720 ml) warm water"
+   },
+   {
+    "n": "yeast",
+    "t": "½ tsp dried yeast (optional, speeds up fermenting)"
+   },
+   {
+    "n": "salt",
+    "t": "½ tsp salt"
+   }
+  ],
+  "steps": [
+   "Whisk the sorghum flour, plain flour, yeast and warm water into a thin, smooth batter.",
+   "Cover and leave to rest overnight at room temperature until slightly sour and bubbly.",
+   "Stir in the salt. The batter should be thinner than pancake batter — add water if needed.",
+   "Heat a large flat griddle or non-stick pan over medium-high heat and wipe with a little oil.",
+   "Pour a ladle of batter onto the pan and quickly spread it into a very thin layer with a spatula.",
+   "Cook for about 1 minute until the edges lift and the top is dry, then peel off. Do not flip.",
+   "Stack the kisra, fold into quarters and serve with mullah (stew)."
+  ],
+  "servings": 8
+ },
+ {
+  "id": "sudanese-asida",
+  "name": "Asida (Sudanese Porridge)",
+  "emoji": "🥣",
+  "time": 30,
+  "category": "Main",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%D8%B9%D8%B5%D9%8A%D8%AF%D8%A9-%D9%82%D8%B7%D9%8A%D9%81%D9%8A%D8%A9.jpg/500px-%D8%B9%D8%B5%D9%8A%D8%AF%D8%A9-%D9%82%D8%B7%D9%8A%D9%81%D9%8A%D8%A9.jpg",
+  "ingredients": [
+   {
+    "n": "flour",
+    "t": "2 cups (250 g) wheat or sorghum flour"
+   },
+   {
+    "n": "water",
+    "t": "3 cups (720 ml) water"
+   },
+   {
+    "n": "salt",
+    "t": "½ tsp salt"
+   },
+   {
+    "n": "butter",
+    "t": "2 tbsp butter or ghee"
+   },
+   {
+    "n": "honey",
+    "t": "2 tbsp honey (optional)"
+   }
+  ],
+  "steps": [
+   "Bring 2 cups of the water and the salt to a boil in a heavy pot.",
+   "Mix the flour with the remaining cold water into a smooth paste.",
+   "Pour the paste into the boiling water while stirring hard with a wooden spoon.",
+   "Keep stirring and beating for 10–15 minutes until it becomes a thick, smooth dough that pulls away from the pot.",
+   "Wet a bowl, press the asida into it to shape a dome, then turn it out onto a plate.",
+   "Make a well on top and serve with butter and honey, or with okra or yogurt stew."
+  ],
+  "servings": 4
+ },
+ {
+  "id": "sudanese-bamia",
+  "name": "Mullah Bamia (Sudanese Okra Stew)",
+  "emoji": "🍲",
+  "time": 75,
+  "category": "Main",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bamia-Ocras_tomate_%28cropped%29.JPG/500px-Bamia-Ocras_tomate_%28cropped%29.JPG",
+  "ingredients": [
+   {
+    "n": "lamb",
+    "t": "500 g lamb or beef, cubed"
+   },
+   {
+    "n": "okra",
+    "t": "500 g okra, trimmed"
+   },
+   {
+    "n": "onion",
+    "t": "2 onions, finely chopped"
+   },
+   {
+    "n": "garlic",
+    "t": "4 cloves garlic, crushed"
+   },
+   {
+    "n": "tomato paste",
+    "t": "3 tbsp tomato paste"
+   },
+   {
+    "n": "tomato",
+    "t": "2 tomatoes, chopped"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "3 tbsp vegetable oil"
+   },
+   {
+    "n": "coriander",
+    "t": "1 tsp ground coriander"
+   },
+   {
+    "n": "water",
+    "t": "3 cups (720 ml) water"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   },
+   {
+    "n": "black pepper",
+    "t": "½ tsp black pepper"
+   }
+  ],
+  "steps": [
+   "Heat the oil in a large pot and fry the onions over medium heat for 10 minutes until golden.",
+   "Add the meat and brown on all sides.",
+   "Stir in the garlic and ground coriander and fry for 1 minute.",
+   "Add the tomato paste and chopped tomatoes and cook for 5 minutes.",
+   "Pour in the water, season with salt and pepper, cover and simmer for 40 minutes until the meat is tender.",
+   "Add the okra and simmer for 15 minutes more until soft.",
+   "Serve hot with kisra or asida."
+  ],
+  "servings": 5
+ },
+ {
+  "id": "sudanese-salata-dakwa",
+  "name": "Salata Dakwa (Sudanese Peanut Salad)",
+  "emoji": "🥗",
+  "time": 15,
+  "category": "Salad",
+  "cuisine": "Sudanese",
+  "ingredients": [
+   {
+    "n": "tomato",
+    "t": "4 tomatoes, diced"
+   },
+   {
+    "n": "cucumber",
+    "t": "1 cucumber, diced"
+   },
+   {
+    "n": "onion",
+    "t": "1 small red onion, finely chopped"
+   },
+   {
+    "n": "green chili",
+    "t": "1 green chili, finely chopped"
+   },
+   {
+    "n": "peanut butter",
+    "t": "3 tbsp smooth peanut butter (dakwa)"
+   },
+   {
+    "n": "lime",
+    "t": "Juice of 2 limes"
+   },
+   {
+    "n": "water",
+    "t": "3 tbsp warm water"
+   },
+   {
+    "n": "salt",
+    "t": "½ tsp salt"
+   }
+  ],
+  "steps": [
+   "Chop the tomatoes, cucumber, onion and green chili and place them in a bowl.",
+   "Whisk the peanut butter with the lime juice, warm water and salt until smooth and pourable.",
+   "Pour the dressing over the vegetables and toss to coat.",
+   "Serve right away as a side with ful, grilled meat or bread."
+  ],
+  "servings": 4
+ },
+ {
+  "id": "sudanese-tamia",
+  "name": "Tamia (Sudanese Falafel)",
+  "emoji": "🧆",
+  "time": 40,
+  "category": "Snack",
+  "cuisine": "Sudanese",
+  "ingredients": [
+   {
+    "n": "chickpea",
+    "t": "2 cups (400 g) dried chickpeas, soaked overnight"
+   },
+   {
+    "n": "onion",
+    "t": "1 onion, roughly chopped"
+   },
+   {
+    "n": "garlic",
+    "t": "4 cloves garlic"
+   },
+   {
+    "n": "parsley",
+    "t": "1 bunch parsley"
+   },
+   {
+    "n": "cilantro",
+    "t": "1 bunch cilantro"
+   },
+   {
+    "n": "cumin",
+    "t": "2 tsp ground cumin"
+   },
+   {
+    "n": "coriander",
+    "t": "1 tsp ground coriander"
+   },
+   {
+    "n": "baking soda",
+    "t": "½ tsp baking soda"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "Vegetable oil, for deep frying (about 60 ml absorbed)"
+   }
+  ],
+  "steps": [
+   "Drain the soaked chickpeas well and pat dry.",
+   "Blend the chickpeas, onion, garlic, parsley and cilantro in a food processor until finely ground but not a paste.",
+   "Mix in the cumin, coriander, baking soda and salt, then chill for 30 minutes.",
+   "Shape into small flat patties.",
+   "Deep fry in hot oil for 3–4 minutes until deep golden, then drain on paper towels.",
+   "Serve hot with salata dakwa and bread."
+  ],
+  "servings": 6
+ },
+ {
+  "id": "sudanese-shaiyah",
+  "name": "Shaiyah (Sudanese Pan-Fried Lamb)",
+  "emoji": "🥩",
+  "time": 30,
+  "category": "Main",
+  "cuisine": "Sudanese",
+  "ingredients": [
+   {
+    "n": "lamb",
+    "t": "750 g boneless lamb, cut into small pieces"
+   },
+   {
+    "n": "onion",
+    "t": "2 onions, sliced"
+   },
+   {
+    "n": "green chili",
+    "t": "2 green chilies, sliced"
+   },
+   {
+    "n": "garlic",
+    "t": "4 cloves garlic, crushed"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "2 tbsp vegetable oil"
+   },
+   {
+    "n": "lime",
+    "t": "Juice of 1 lime"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   },
+   {
+    "n": "black pepper",
+    "t": "1 tsp black pepper"
+   }
+  ],
+  "steps": [
+   "Season the lamb with salt, pepper and garlic.",
+   "Heat the oil in a wide pan over high heat until very hot.",
+   "Fry the lamb in batches for 5–6 minutes until well browned.",
+   "Return all the lamb to the pan, add the onions and chilies and fry for 5 minutes more.",
+   "Squeeze over the lime juice and serve with salad and kisra."
+  ],
+  "servings": 4
+ },
+ {
+  "id": "sudanese-gurasa",
+  "name": "Gurassa (Sudanese Thick Pancake Bread)",
+  "emoji": "🥞",
+  "time": 75,
+  "category": "Bread",
+  "cuisine": "Sudanese",
+  "ingredients": [
+   {
+    "n": "flour",
+    "t": "3 cups (375 g) plain flour"
+   },
+   {
+    "n": "yeast",
+    "t": "1 tsp dried yeast"
+   },
+   {
+    "n": "sugar",
+    "t": "1 tsp sugar"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   },
+   {
+    "n": "water",
+    "t": "2 cups (480 ml) warm water"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "1 tbsp vegetable oil"
+   }
+  ],
+  "steps": [
+   "Mix the warm water, yeast and sugar and leave for 10 minutes until foamy.",
+   "Whisk in the flour and salt to make a thick batter.",
+   "Cover and leave to rise for 45 minutes until bubbly.",
+   "Heat a lightly oiled heavy pan over medium-low heat.",
+   "Pour in a thick layer of batter, cover and cook for 6–8 minutes until set on top.",
+   "Flip and cook 2 minutes more. Serve warm with okra stew or tagalia."
+  ],
+  "servings": 6
+ },
+ {
+  "id": "sudanese-fasoulia",
+  "name": "Fasoulia (Sudanese White Bean Stew)",
+  "emoji": "🍲",
+  "time": 60,
+  "category": "Main",
+  "cuisine": "Sudanese",
+  "ingredients": [
+   {
+    "n": "white bean",
+    "t": "2 cans (800 g) white beans, drained"
+   },
+   {
+    "n": "beef",
+    "t": "400 g beef, cubed"
+   },
+   {
+    "n": "onion",
+    "t": "2 onions, chopped"
+   },
+   {
+    "n": "garlic",
+    "t": "3 cloves garlic, crushed"
+   },
+   {
+    "n": "tomato paste",
+    "t": "3 tbsp tomato paste"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "2 tbsp vegetable oil"
+   },
+   {
+    "n": "cumin",
+    "t": "1 tsp ground cumin"
+   },
+   {
+    "n": "water",
+    "t": "2 cups (480 ml) water"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   }
+  ],
+  "steps": [
+   "Heat the oil in a pot and fry the onions for 8 minutes until golden.",
+   "Add the beef and brown on all sides.",
+   "Stir in the garlic, cumin and tomato paste and cook for 2 minutes.",
+   "Add the water and salt, cover and simmer for 35 minutes until the beef is tender.",
+   "Stir in the white beans and simmer 10 minutes more until thick.",
+   "Serve with rice or bread."
+  ],
+  "servings": 5
+ },
+ {
+  "id": "sudanese-lentil-soup",
+  "name": "Shorbat Adas (Sudanese Lentil Soup)",
+  "emoji": "🍲",
+  "time": 40,
+  "category": "Soup",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/EgFoodLentilSoup.jpg/500px-EgFoodLentilSoup.jpg",
+  "ingredients": [
+   {
+    "n": "red lentil",
+    "t": "1½ cups (300 g) red lentils, rinsed"
+   },
+   {
+    "n": "onion",
+    "t": "1 onion, chopped"
+   },
+   {
+    "n": "garlic",
+    "t": "3 cloves garlic, crushed"
+   },
+   {
+    "n": "tomato",
+    "t": "1 tomato, chopped"
+   },
+   {
+    "n": "carrot",
+    "t": "1 carrot, diced"
+   },
+   {
+    "n": "cumin",
+    "t": "1½ tsp ground cumin"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "2 tbsp vegetable oil"
+   },
+   {
+    "n": "water",
+    "t": "6 cups (1.4 l) water"
+   },
+   {
+    "n": "lime",
+    "t": "Juice of 1 lime"
+   },
+   {
+    "n": "salt",
+    "t": "1 tsp salt"
+   }
+  ],
+  "steps": [
+   "Heat the oil in a pot and fry the onion for 5 minutes until soft.",
+   "Add the garlic, cumin, tomato and carrot and cook for 3 minutes.",
+   "Add the lentils and water, bring to a boil, then simmer for 25 minutes until very soft.",
+   "Blend until smooth and season with salt.",
+   "Serve with a squeeze of lime juice."
+  ],
+  "servings": 5
+ },
+ {
+  "id": "sudanese-zalabia",
+  "name": "Zalabia (Sudanese Fried Dough Puffs)",
+  "emoji": "🍩",
+  "time": 90,
+  "category": "Dessert",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Sam%27dan_lokma_tatlisi.jpg/500px-Sam%27dan_lokma_tatlisi.jpg",
+  "ingredients": [
+   {
+    "n": "flour",
+    "t": "2 cups (250 g) plain flour"
+   },
+   {
+    "n": "yeast",
+    "t": "1 tsp dried yeast"
+   },
+   {
+    "n": "sugar",
+    "t": "2 tbsp sugar"
+   },
+   {
+    "n": "water",
+    "t": "1¼ cups (300 ml) warm water"
+   },
+   {
+    "n": "salt",
+    "t": "Pinch of salt"
+   },
+   {
+    "n": "cardamom",
+    "t": "½ tsp ground cardamom"
+   },
+   {
+    "n": "vegetable oil",
+    "t": "Vegetable oil, for deep frying (about 60 ml absorbed)"
+   },
+   {
+    "n": "icing sugar",
+    "t": "3 tbsp icing sugar, for dusting"
+   }
+  ],
+  "steps": [
+   "Mix the warm water, yeast and sugar and leave for 10 minutes until foamy.",
+   "Add the flour, salt and cardamom and beat into a soft, sticky batter.",
+   "Cover and leave to rise for 1 hour until doubled and bubbly.",
+   "Heat the oil to 175°C (350°F).",
+   "Drop small spoonfuls of batter into the oil and fry for 3–4 minutes, turning, until golden.",
+   "Drain on paper towels, dust with icing sugar and serve warm with tea."
+  ],
+  "servings": 6
+ },
+ {
+  "id": "sudanese-karkadeh",
+  "name": "Karkadeh (Sudanese Hibiscus Drink)",
+  "emoji": "🍹",
+  "time": 20,
+  "category": "Drink",
+  "cuisine": "Sudanese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hibiscus_tea.jpg/500px-Hibiscus_tea.jpg",
+  "ingredients": [
+   {
+    "n": "hibiscus",
+    "t": "1 cup (40 g) dried hibiscus flowers (karkadeh)"
+   },
+   {
+    "n": "water",
+    "t": "6 cups (1.4 l) water"
+   },
+   {
+    "n": "sugar",
+    "t": "½ cup (100 g) sugar"
+   },
+   {
+    "n": "mint",
+    "t": "A few mint leaves (optional)"
+   },
+   {
+    "n": "ice",
+    "t": "Ice, to serve"
+   }
+  ],
+  "steps": [
+   "Rinse the dried hibiscus flowers in cold water.",
+   "Boil the water, add the hibiscus and simmer for 5 minutes.",
+   "Turn off the heat and leave to steep for 10 minutes.",
+   "Strain into a jug and stir in the sugar until dissolved.",
+   "Chill in the fridge and serve over ice with mint, or drink it hot."
+  ],
+  "servings": 6
+ }
+]

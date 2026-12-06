@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F26A4B">
+  <title>Daily Meal</title>
+  <link rel="icon" type="image/png" href="img/mark-coral.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Noto+Color+Emoji&family=Righteous&display=swap">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="animations.css?v=22">
+</head>
+<body>
+  <!-- Light-bending filter used by the liquid-glass surfaces (Chromium browsers). -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="liquid-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="4" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="smooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="smooth" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="app">
+
+    <!-- ========== Splash ========== -->
+    <section id="view-splash" class="view splash" hidden>
+      <div class="splash-bubble b1"></div>
+      <select id="splash-lang" class="splash-lang glass" data-i18n-aria="lang.label"></select>
+      <div class="splash-bubble b2"></div>
+      <div class="splash-text">
+        <img class="splash-logo" src="img/logo-white.png" alt="Daily Meal">
+        <h1 class="serif" data-i18n="splash.title">Cook With What You Have</h1>
+        <p id="splash-text"></p>
+        <div class="dots"><span class="on"></span><span></span><span></span></div>
+      </div>
+      <div class="splash-plate plate big"></div>
+      <button id="get-started" type="button" class="get-started glass">
+        <span data-i18n="splash.start">Get Started</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </button>
+    </section>
+
+    <!-- ========== Home ========== -->
+    <section id="view-home" class="view home has-tabbar" hidden>
+      <header class="home-top">
+        <div class="avatar" aria-hidden="true">🧑‍🍳</div>
+        <div class="kitchen">
+          <span class="kitchen-label" data-i18n="home.kitchen">Your kitchen</span>
+          <span id="kitchen-summary" class="kitchen-value">No ingredients yet</span>
+        </div>
+        <button type="button" class="icon-btn glass" data-go="allergies" aria-label="Diet and allergies" data-i18n-aria="diet.openAria">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span id="allergy-count" class="dot-badge" hidden></span>
+        </button>
+      </header>
+
+      <div class="search-row">
+        <form id="ingredient-form" class="search glass" autocomplete="off">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ingredient-input" list="ingredient-options" placeholder="Add ingredients, e.g. eggs, rice" aria-label="Add ingredients" data-i18n-ph="home.addPlaceholder" data-i18n-aria="home.addPlaceholder">
+          <button type="submit" class="search-add" aria-label="Add" data-i18n-aria="common.add">+</button>
+        </form>
+        <button id="open-filters" type="button" class="filter-btn glass" aria-label="Filters" data-i18n-aria="filters.open">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </button>
+      </div>
+      <datalist id="ingredient-options"></datalist>
+
+      <div class="pantry">
+        <div id="pantry-chips" class="chips"></div>
+        <button id="clear-pantry" type="button" class="see-all" hidden data-i18n="home.clearAll">Clear all</button>
+      </div>
+      <div id="quick-wrap" class="quick-wrap">
+        <span class="quick-label" data-i18n="home.quickAdd">Quick add</span>
+        <div id="quick-add" class="quick-list"></div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="serif" data-i18n="home.categories">Categories</h2>
+      </div>
+      <div id="categories" class="categories" role="tablist" aria-label="Meal type" data-i18n-aria="home.categories"></div>
+
+      <div class="section-head">
+        <h2 class="serif" data-i18n="home.cuisines">Cuisines</h2>
+        <button type="button" class="see-all" data-go="explore" data-i18n="home.seeAll">See All</button>
+      </div>
+      <div id="cuisine-row" class="cuisine-row"></div>
+
+      <div id="allergy-banner" class="allergy-banner" hidden></div>
+
+      <div id="for-you" class="for-you" hidden>
+        <div class="section-head">
+          <h2 class="serif" data-i18n="fy.title">For You</h2>
+        </div>
+        <p id="for-you-sub" class="fy-sub"></p>
+        <div id="for-you-row" class="fy-row"></div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="results-title" class="serif">Popular Recipes</h2>
+        <span id="results-summary" class="see-all static"></span>
+      </div>
+      <div id="results" class="food-list"></div>
+      <button id="more-results" type="button" class="more-btn glass" hidden>Show more</button>
+    </section>
+
+    <!-- ========== Explore ========== -->
+    <section id="view-explore" class="view explore has-tabbar" hidden>
+      <header class="page-head">
+        <h1 class="serif" data-i18n="explore.title">Explore</h1>
+        <p id="explore-sub" class="lead">Recipes from around the world</p>
+      </header>
+      <form id="explore-form" class="search glass" autocomplete="off" role="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="explore-input" type="search" placeholder="Search recipes, e.g. curry, tacos" aria-label="Search recipes" data-i18n-ph="explore.placeholder" data-i18n-aria="explore.placeholder">
+      </form>
+      <div id="explore-cuisine-bar" class="explore-cuisine-bar" hidden>
+        <button type="button" id="explore-clear-cuisine" class="chip-btn glass" data-i18n="explore.allCuisines">← All cuisines</button>
+        <span id="explore-cuisine-name" class="serif"></span>
+      </div>
+      <div id="cuisine-grid" class="cuisine-grid"></div>
+      <div id="explore-results" class="food-list"></div>
+      <button id="explore-more" type="button" class="more-btn glass" hidden>Show more</button>
+    </section>
+
+    <!-- ========== Saved ========== -->
+    <section id="view-saved" class="view saved has-tabbar" hidden>
+      <header class="page-head">
+        <h1 class="serif" data-i18n="saved.title">Saved</h1>
+        <p class="lead" data-i18n="saved.sub">Recipes you've hearted</p>
+      </header>
+      <div id="saved-results" class="food-list"></div>
+    </section>
+
+    <!-- ========== Recipe details ========== -->
+    <section id="view-detail" class="view detail" hidden>
+      <header class="top-bar floating">
+        <button type="button" class="icon-btn glass" data-back aria-label="Back" data-i18n-aria="detail.back">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <h1 class="top-title serif" data-i18n="detail.title">Recipe Details</h1>
+        <div class="top-actions">
+          <button id="save-recipe" type="button" class="icon-btn glass" aria-label="Save recipe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          </button>
+          <button id="share-recipe" type="button" class="icon-btn glass" aria-label="Share" data-i18n-aria="detail.share">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="detail-body"></div>
+      <div class="bottom-bar glass">
+        <div id="detail-match" class="price-pill">0%</div>
+        <button id="start-cooking" type="button" class="cta" data-i18n="detail.start">▶ Start Cooking</button>
+      </div>
+    </section>
+
+    <!-- ========== Cook mode ========== -->
+    <section id="view-cook" class="view cook" hidden>
+      <header class="cook-top">
+        <button type="button" class="icon-btn glass" id="cook-close" aria-label="Exit cook mode" data-i18n-aria="cook.exit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="cook-title">
+          <span id="cook-recipe" class="cook-recipe"></span>
+          <span id="cook-count" class="cook-count"></span>
+        </div>
+        <span class="icon-spacer"></span>
+      </header>
+      <div class="cook-progress" aria-hidden="true"><span id="cook-progress-bar"></span></div>
+
+      <div id="cook-stage" class="cook-stage glass">
+        <div id="cook-scene" class="cook-scene"></div>
+        <div id="cook-action" class="cook-action"></div>
+      </div>
+
+      <p id="cook-text" class="cook-text" aria-live="polite"></p>
+      <p id="cook-tip" class="cook-tip"></p>
+
+      <div id="cook-timer" class="cook-timer glass" hidden>
+        <span id="cook-timer-display" class="timer-display">00:00</span>
+        <button id="cook-timer-btn" type="button" class="timer-btn">Start timer</button>
+        <button id="cook-timer-reset" type="button" class="timer-reset" aria-label="Reset timer" data-i18n-aria="cook.resetTimer">↺</button>
+      </div>
+
+      <div class="cook-nav">
+        <button id="cook-prev" type="button" class="cook-btn glass" data-i18n="cook.back">← Back</button>
+        <button id="cook-next" type="button" class="cta cook-btn">Next →</button>
+      </div>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+    </section>
+
+
+    <!-- ========== Meal plan ========== -->
+    <section id="view-plan" class="view plan has-tabbar" hidden>
+      <header class="page-head">
+        <h1 class="serif" data-i18n="plan.title">Meal Plan</h1>
+        <p class="lead" data-i18n="plan.intro">Plan breakfast, lunch and dinner for the week.</p>
+      </header>
+      <div class="week-nav glass">
+        <button id="plan-prev" type="button" class="icon-btn flip-rtl" aria-label="Previous week" data-i18n-aria="plan.prevWeek"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="week-label">
+          <strong id="plan-range"></strong>
+          <button id="plan-today" type="button" class="see-all" data-i18n="plan.thisWeek" hidden>This week</button>
+        </div>
+        <button id="plan-next" type="button" class="icon-btn flip-rtl" aria-label="Next week" data-i18n-aria="plan.nextWeek"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="plan-actions">
+        <button id="plan-auto" type="button" class="cta" data-i18n="plan.auto">✨ Plan my week</button>
+        <button id="plan-clear" type="button" class="chip-btn glass" data-i18n="plan.clear">Clear week</button>
+      </div>
+      <div class="field-label" data-i18n="plan.target">Daily calories</div>
+      <div id="plan-target" class="segmented" role="radiogroup" aria-label="Daily calories" data-i18n-aria="plan.target"></div>
+      <div id="plan-days" class="plan-days"></div>
+
+      <div class="section-head">
+        <h2 class="serif" data-i18n="shop.title">Shopping List</h2>
+        <button id="shop-share" type="button" class="see-all" data-i18n="shop.share" hidden>Share list</button>
+      </div>
+      <p class="lead shop-sub" data-i18n="shop.sub">For the meals planned this week</p>
+      <div id="shop-list"></div>
+    </section>
+
+    <!-- ========== Allergies ========== -->
+    <section id="view-allergies" class="view allergies has-tabbar" hidden>
+      <header class="page-head">
+        <h1 class="serif" data-i18n="diet.title">Diet &amp; Allergies</h1>
+        <p class="lead" data-i18n="diet.lead">Tell us how you eat. Recipes that don't fit are hidden everywhere in the app.</p>
+      </header>
+
+      <label class="lang-row glass">
+        <span class="lang-globe" aria-hidden="true">🌐</span>
+        <span class="lang-label" data-i18n="lang.label">Language</span>
+        <select id="lang-select" class="lang-select" data-i18n-aria="lang.label"></select>
+      </label>
+
+      <div class="section-head first"><h2 class="serif" data-i18n="diet.prefs">Food Preferences</h2></div>
+      <div id="pref-grid" class="diet-grid"></div>
+
+      <div class="section-head"><h2 class="serif" data-i18n="diet.plans">Diet Plans</h2></div>
+      <div id="plan-grid" class="diet-grid"></div>
+      <p class="disclaimer" data-i18n="diet.plansNote">Diet plans use estimated nutrition per serving.</p>
+
+      <div class="section-head"><h2 class="serif" data-i18n="diet.allergies">Allergies</h2></div>
+      <div id="allergen-grid" class="allergen-grid"></div>
+
+      <div class="section-head"><h2 class="serif" data-i18n="diet.avoid">Other Foods To Avoid</h2></div>
+      <form id="avoid-form" class="search glass" autocomplete="off">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        <input id="avoid-input" list="ingredient-options" placeholder="e.g. garlic, mushroom" aria-label="Add ingredient to avoid" data-i18n-ph="diet.avoidPlaceholder" data-i18n-aria="diet.avoidAria">
+        <button type="submit" class="search-add" aria-label="Add" data-i18n-aria="common.add">+</button>
+      </form>
+      <div id="avoid-chips" class="chips avoid-chips"></div>
+
+      <div id="allergy-impact" class="impact"></div>
+
+      <div class="section-head"><h2 class="serif" data-i18n="history.title">Your Meal History</h2></div>
+      <div class="history-box glass">
+        <span class="history-emoji" aria-hidden="true">📖</span>
+        <span id="history-count" class="history-count"></span>
+        <button id="history-clear" type="button" class="see-all" data-i18n="history.clear" hidden>Clear history</button>
+      </div>
+      <p class="disclaimer" data-i18n="diet.disclaimer">⚠️ This is a general guide only. Bread, sauces and stock can contain hidden allergens depending on the brand — always check product labels.</p>
+    </section>
+
+    <!-- ========== Liquid glass tab bar ========== -->
+    <nav id="tabbar" class="tabbar glass liquid" aria-label="Main" data-i18n-aria="tab.main" hidden>
+      <span class="tab-blob" aria-hidden="true"></span>
+      <button type="button" class="tab" data-tab="home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="tab.home">Home</span>
+      </button>
+      <button type="button" class="tab" data-tab="explore">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+        <span data-i18n="tab.explore">Explore</span>
+      </button>
+      <button type="button" class="tab" data-tab="plan">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></svg>
+        <span data-i18n="tab.plan">Plan</span>
+      </button>
+      <button type="button" class="tab" data-tab="saved">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        <span data-i18n="tab.saved">Saved</span>
+      </button>
+      <button type="button" class="tab" data-tab="allergies">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg>
+        <span data-i18n="tab.diet">Diet</span>
+        <span id="tab-diet-count" class="dot-badge" hidden></span>
+      </button>
+    </nav>
+
+    <!-- ========== Filters sheet ========== -->
+    <dialog id="filter-sheet" class="sheet glass">
+      <div class="sheet-inner">
+        <div class="sheet-handle"></div>
+        <h2 class="serif" data-i18n="filters.title">Filters</h2>
+
+        <label class="switch-row">
+          <span>
+            <strong data-i18n="filters.staples">I have pantry staples</strong>
+            <small data-i18n="filters.staplesSub">Salt, pepper, oil, sugar, water</small>
+          </span>
+          <input id="staples-toggle" type="checkbox" class="switch">
+        </label>
+
+        <div class="field-label" data-i18n="filters.missing">Missing ingredients allowed</div>
+        <div id="missing-filter" class="segmented" role="radiogroup" aria-label="Missing ingredients allowed" data-i18n-aria="filters.missing">
+          <button type="button" data-value="0" data-i18n="filters.none">None</button>
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" data-value="any" data-i18n="filters.any">Any</button>
+        </div>
+
+        <div class="field-label" data-i18n="filters.time">Max cooking time</div>
+        <div id="time-filter" class="segmented" role="radiogroup" aria-label="Max cooking time" data-i18n-aria="filters.time">
+          <button type="button" data-value="20" data-time="20">20m</button>
+          <button type="button" data-value="30" data-time="30">30m</button>
+          <button type="button" data-value="60" data-time="60">1h</button>
+          <button type="button" data-value="120" data-time="120">2h</button>
+          <button type="button" data-value="any" data-i18n="filters.any">Any</button>
+        </div>
+
+        <div class="field-label" data-i18n="filters.kcal">Max calories per serving</div>
+        <div id="kcal-filter" class="segmented" role="radiogroup" aria-label="Max calories per serving" data-i18n-aria="filters.kcal">
+          <button type="button" data-value="300">300</button>
+          <button type="button" data-value="500">500</button>
+          <button type="button" data-value="700">700</button>
+          <button type="button" data-value="900">900</button>
+          <button type="button" data-value="any" data-i18n="filters.any">Any</button>
+        </div>
+
+        <div class="field-label" data-i18n="filters.sort">Sort by</div>
+        <div id="sort-filter" class="segmented" role="radiogroup" aria-label="Sort by" data-i18n-aria="filters.sort">
+          <button type="button" data-value="best" data-i18n="sort.best">Best match</button>
+          <button type="button" data-value="kcal" data-i18n="sort.kcal">Fewest calories</button>
+          <button type="button" data-value="time" data-i18n="sort.time">Quickest</button>
+        </div>
+
+        <button type="button" class="cta full" data-close-sheet data-i18n="filters.show">Show Recipes</button>
+      </div>
+    </dialog>
+
+
+    <!-- ========== Add to plan sheet ========== -->
+    <dialog id="plan-sheet" class="sheet glass">
+      <div class="sheet-inner">
+        <div class="sheet-handle"></div>
+        <h2 class="serif" data-i18n="plan.addTitle">Add to your meal plan</h2>
+        <p id="plan-sheet-recipe" class="lead"></p>
+        <div id="plan-sheet-grid" class="plan-pick"></div>
+        <p class="disclaimer" data-i18n="plan.replaceNote">Tapping a filled meal replaces it.</p>
+        <button type="button" class="cta full" data-close-plan data-i18n="plan.cancel">Cancel</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast glass" role="status" hidden></div>
+  </div>
+
+  <script src="i18n.js?v=22"></script>
+  <script src="lang/en.js?v=22"></script>
+  <script src="lang/ar.js?v=22"></script>
+  <script src="lang/fr.js?v=22"></script>
+  <script src="lang/hi.js?v=22"></script>
+  <script src="lang/ur.js?v=22"></script>
+  <script src="lang/ru.js?v=22"></script>
+  <script src="lang/it.js?v=22"></script>
+  <script src="lang/de.js?v=22"></script>
+  <script src="lang/nl.js?v=22"></script>
+  <script src="lang/ja.js?v=22"></script>
+  <script src="lang/zh.js?v=22"></script>
+  <script src="ingredients.js?v=22"></script>
+  <script src="data/recipes.js?v=22"></script>
+  <script src="animations.js?v=22"></script>
+  <script src="recommend.js?v=22"></script>
+  <script src="plan.js?v=22"></script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>

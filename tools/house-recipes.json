@@ -1,0 +1,850 @@
+[
+ {
+  "id": "scrambled-eggs",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Scrambed_eggs.jpg/500px-Scrambed_eggs.jpg",
+  "name": "Creamy Scrambled Eggs",
+  "emoji": "🍳",
+  "time": 10,
+  "category": "Breakfast",
+  "ingredients": [
+   "egg",
+   "butter",
+   "milk",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Whisk eggs with a splash of milk, salt and pepper.",
+   "Melt butter in a pan over low heat.",
+   "Add eggs and stir gently until softly set, about 3–4 minutes.",
+   "Serve immediately."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "omelette",
+  "photo": "https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg",
+  "name": "Cheese & Veggie Omelette",
+  "emoji": "🥚",
+  "time": 15,
+  "category": "Breakfast",
+  "ingredients": [
+   "egg",
+   "cheese",
+   "bell pepper",
+   "onion",
+   "butter",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Dice the onion and bell pepper and sauté in butter until soft.",
+   "Beat eggs with salt and pepper and pour over the vegetables.",
+   "Cook until edges set, sprinkle cheese on one half.",
+   "Fold and cook 1 more minute."
+  ],
+  "cuisine": "French"
+ },
+ {
+  "id": "pancakes",
+  "photo": "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg",
+  "name": "Fluffy Pancakes",
+  "emoji": "🥞",
+  "time": 20,
+  "category": "Breakfast",
+  "ingredients": [
+   "flour",
+   "milk",
+   "egg",
+   "baking powder",
+   "sugar",
+   "butter",
+   "salt"
+  ],
+  "steps": [
+   "Mix flour, baking powder, sugar and salt.",
+   "Whisk in milk, egg and melted butter until just combined.",
+   "Cook ladlefuls on a hot greased pan until bubbles form, then flip.",
+   "Serve with syrup or fruit."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "french-toast",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/FrenchToast.JPG/500px-FrenchToast.JPG",
+  "name": "French Toast",
+  "emoji": "🍞",
+  "time": 15,
+  "category": "Breakfast",
+  "ingredients": [
+   "bread",
+   "egg",
+   "milk",
+   "cinnamon",
+   "butter",
+   "sugar"
+  ],
+  "steps": [
+   "Whisk eggs, milk, cinnamon and a pinch of sugar.",
+   "Dip bread slices in the mixture.",
+   "Fry in butter until golden on both sides."
+  ],
+  "cuisine": "French"
+ },
+ {
+  "id": "overnight-oats",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Oatmeal_%281%29.jpg/500px-Oatmeal_%281%29.jpg",
+  "name": "Banana Overnight Oats",
+  "emoji": "🥣",
+  "time": 5,
+  "category": "Breakfast",
+  "ingredients": [
+   "oat",
+   "milk",
+   "banana",
+   "honey",
+   "cinnamon"
+  ],
+  "steps": [
+   "Mix oats, milk, honey and cinnamon in a jar.",
+   "Top with sliced banana.",
+   "Refrigerate overnight and enjoy cold."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "shakshuka",
+  "photo": "https://www.themealdb.com/images/media/meals/g373701551450225.jpg",
+  "name": "Shakshuka",
+  "emoji": "🍅",
+  "time": 30,
+  "category": "Breakfast",
+  "ingredients": [
+   "egg",
+   "tomato",
+   "onion",
+   "garlic",
+   "bell pepper",
+   "cumin",
+   "paprika",
+   "olive oil",
+   "salt"
+  ],
+  "steps": [
+   "Sauté onion, bell pepper and garlic in olive oil.",
+   "Add cumin, paprika and chopped tomatoes; simmer 10 minutes.",
+   "Make wells and crack in the eggs.",
+   "Cover and cook until whites are set. Serve with bread."
+  ],
+  "cuisine": "Tunisian"
+ },
+ {
+  "id": "foul-medames",
+  "photo": "https://www.themealdb.com/images/media/meals/lvn2d51598732465.jpg",
+  "name": "Foul Medames",
+  "emoji": "🫘",
+  "time": 15,
+  "category": "Breakfast",
+  "ingredients": [
+   "fava bean",
+   "garlic",
+   "lemon",
+   "cumin",
+   "olive oil",
+   "salt"
+  ],
+  "steps": [
+   "Warm the fava beans with a little water.",
+   "Mash lightly with garlic, cumin, lemon juice and salt.",
+   "Drizzle generously with olive oil and serve with bread."
+  ],
+  "cuisine": "Egyptian"
+ },
+ {
+  "id": "tomato-pasta",
+  "photo": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+  "name": "Garlic Tomato Pasta",
+  "emoji": "🍝",
+  "time": 25,
+  "category": "Dinner",
+  "ingredients": [
+   "pasta",
+   "tomato",
+   "garlic",
+   "olive oil",
+   "basil",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Boil pasta in salted water until al dente.",
+   "Sauté garlic in olive oil, add chopped tomatoes and simmer 10 minutes.",
+   "Toss pasta with sauce and torn basil."
+  ],
+  "cuisine": "Italian"
+ },
+ {
+  "id": "carbonara",
+  "photo": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+  "name": "Spaghetti Carbonara",
+  "emoji": "🍝",
+  "time": 25,
+  "category": "Dinner",
+  "ingredients": [
+   "pasta",
+   "egg",
+   "bacon",
+   "parmesan",
+   "black pepper",
+   "salt"
+  ],
+  "steps": [
+   "Cook pasta in salted water.",
+   "Crisp the bacon in a pan.",
+   "Whisk eggs with grated parmesan and lots of pepper.",
+   "Off the heat, toss hot pasta with bacon, then the egg mixture, adding pasta water until creamy."
+  ],
+  "cuisine": "Italian"
+ },
+ {
+  "id": "mac-cheese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Original_Mac_n_Cheese_.jpg/500px-Original_Mac_n_Cheese_.jpg",
+  "name": "Stovetop Mac & Cheese",
+  "emoji": "🧀",
+  "time": 20,
+  "category": "Dinner",
+  "ingredients": [
+   "pasta",
+   "cheese",
+   "milk",
+   "butter",
+   "flour",
+   "salt"
+  ],
+  "steps": [
+   "Cook pasta and drain.",
+   "Melt butter, stir in flour, then whisk in milk until thick.",
+   "Melt in the cheese and season.",
+   "Stir in the pasta."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "fried-rice",
+  "photo": "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg",
+  "name": "Egg Fried Rice",
+  "emoji": "🍚",
+  "time": 20,
+  "category": "Dinner",
+  "ingredients": [
+   "rice",
+   "egg",
+   "soy sauce",
+   "onion",
+   "carrot",
+   "pea",
+   "garlic",
+   "vegetable oil"
+  ],
+  "steps": [
+   "Use cold, cooked rice for best results.",
+   "Stir-fry onion, garlic, carrot and peas in oil.",
+   "Push aside, scramble the eggs, then mix in.",
+   "Add rice and soy sauce; fry until hot."
+  ],
+  "cuisine": "Chinese"
+ },
+ {
+  "id": "chicken-stir-fry",
+  "photo": "https://www.themealdb.com/images/media/meals/1525872624.jpg",
+  "name": "Chicken Stir-Fry",
+  "emoji": "🥢",
+  "time": 25,
+  "category": "Dinner",
+  "ingredients": [
+   "chicken",
+   "bell pepper",
+   "broccoli",
+   "soy sauce",
+   "garlic",
+   "ginger",
+   "vegetable oil",
+   "rice"
+  ],
+  "steps": [
+   "Cook the rice.",
+   "Stir-fry sliced chicken in hot oil until browned.",
+   "Add garlic, ginger, bell pepper and broccoli; cook 4 minutes.",
+   "Add soy sauce, toss, and serve over rice."
+  ],
+  "cuisine": "Chinese"
+ },
+ {
+  "id": "chicken-curry",
+  "photo": "https://www.themealdb.com/images/media/meals/yxsurp1511304301.jpg",
+  "name": "Simple Chicken Curry",
+  "emoji": "🍛",
+  "time": 40,
+  "category": "Dinner",
+  "ingredients": [
+   "chicken",
+   "onion",
+   "garlic",
+   "ginger",
+   "tomato",
+   "curry powder",
+   "coconut milk",
+   "vegetable oil",
+   "rice",
+   "salt"
+  ],
+  "steps": [
+   "Sauté onion, garlic and ginger in oil.",
+   "Add curry powder and cook 1 minute.",
+   "Add chicken, then tomatoes and coconut milk.",
+   "Simmer 20 minutes and serve with rice."
+  ],
+  "cuisine": "Indian"
+ },
+ {
+  "id": "roast-chicken-potatoes",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg/500px-Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg",
+  "name": "Lemon Roast Chicken & Potatoes",
+  "emoji": "🍗",
+  "time": 60,
+  "category": "Dinner",
+  "ingredients": [
+   "chicken",
+   "potato",
+   "lemon",
+   "garlic",
+   "rosemary",
+   "olive oil",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Heat oven to 200°C / 400°F.",
+   "Toss chicken and chopped potatoes with oil, garlic, lemon, rosemary, salt and pepper.",
+   "Roast 45–50 minutes until golden and cooked through."
+  ],
+  "cuisine": "British"
+ },
+ {
+  "id": "beef-tacos",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/500px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
+  "name": "Beef Tacos",
+  "emoji": "🌮",
+  "time": 25,
+  "category": "Dinner",
+  "ingredients": [
+   "ground beef",
+   "tortilla",
+   "onion",
+   "tomato",
+   "lettuce",
+   "cheese",
+   "cumin",
+   "chili powder",
+   "salt"
+  ],
+  "steps": [
+   "Brown beef with onion, cumin, chili powder and salt.",
+   "Warm the tortillas.",
+   "Fill with beef, diced tomato, lettuce and cheese."
+  ],
+  "cuisine": "Mexican"
+ },
+ {
+  "id": "spaghetti-bolognese",
+  "photo": "https://www.themealdb.com/images/media/meals/sutysw1468247559.jpg",
+  "name": "Spaghetti Bolognese",
+  "emoji": "🍝",
+  "time": 45,
+  "category": "Dinner",
+  "ingredients": [
+   "pasta",
+   "ground beef",
+   "onion",
+   "garlic",
+   "carrot",
+   "tomato",
+   "olive oil",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Sauté onion, garlic and grated carrot in olive oil.",
+   "Brown the beef.",
+   "Add tomatoes and simmer 25 minutes.",
+   "Serve over cooked pasta."
+  ],
+  "cuisine": "Italian"
+ },
+ {
+  "id": "burger",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg",
+  "name": "Classic Burger",
+  "emoji": "🍔",
+  "time": 20,
+  "category": "Lunch",
+  "ingredients": [
+   "ground beef",
+   "bun",
+   "cheese",
+   "lettuce",
+   "tomato",
+   "onion",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Shape beef into patties and season.",
+   "Grill or pan-fry 3–4 minutes per side; add cheese at the end.",
+   "Assemble in buns with lettuce, tomato and onion."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "grilled-cheese",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Classic_Grilled_Cheese_Sandwich_%2825791331763%29_%28cropped%29.jpg/500px-Classic_Grilled_Cheese_Sandwich_%2825791331763%29_%28cropped%29.jpg",
+  "name": "Grilled Cheese Sandwich",
+  "emoji": "🥪",
+  "time": 10,
+  "category": "Lunch",
+  "ingredients": [
+   "bread",
+   "cheese",
+   "butter"
+  ],
+  "steps": [
+   "Butter the outside of two bread slices.",
+   "Put cheese between them.",
+   "Fry until golden on both sides and the cheese melts."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "tuna-salad",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tuna_fish_sandwiches_for_the_National_School_Lunch_Program_%281%29.jpg/500px-Tuna_fish_sandwiches_for_the_National_School_Lunch_Program_%281%29.jpg",
+  "name": "Tuna Salad Sandwich",
+  "emoji": "🐟",
+  "time": 10,
+  "category": "Lunch",
+  "ingredients": [
+   "tuna",
+   "mayonnaise",
+   "onion",
+   "bread",
+   "lettuce",
+   "lemon",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Mix tuna, mayo, finely chopped onion, lemon juice, salt and pepper.",
+   "Spread on bread with lettuce."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "greek-salad",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Greece_Food_Horiatiki.JPG/500px-Greece_Food_Horiatiki.JPG",
+  "name": "Greek Salad",
+  "emoji": "🥗",
+  "time": 10,
+  "category": "Lunch",
+  "ingredients": [
+   "cucumber",
+   "tomato",
+   "onion",
+   "feta",
+   "olive",
+   "olive oil",
+   "oregano",
+   "salt"
+  ],
+  "steps": [
+   "Chop cucumber, tomato and onion.",
+   "Add olives and feta.",
+   "Dress with olive oil, oregano and salt."
+  ],
+  "cuisine": "Greek"
+ },
+ {
+  "id": "caesar-salad",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/500px-Caesar_salad_%282%29.jpg",
+  "name": "Chicken Caesar Salad",
+  "emoji": "🥬",
+  "time": 20,
+  "category": "Lunch",
+  "ingredients": [
+   "chicken",
+   "lettuce",
+   "parmesan",
+   "bread",
+   "mayonnaise",
+   "lemon",
+   "garlic",
+   "olive oil"
+  ],
+  "steps": [
+   "Cook and slice the chicken.",
+   "Toast cubed bread in olive oil for croutons.",
+   "Whisk mayo, lemon, garlic and parmesan for dressing.",
+   "Toss lettuce with dressing, chicken and croutons."
+  ],
+  "cuisine": "Mexican"
+ },
+ {
+  "id": "tabbouleh",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/500px-Tabouleh_1.JPG",
+  "name": "Tabbouleh",
+  "emoji": "🌿",
+  "time": 20,
+  "category": "Lunch",
+  "ingredients": [
+   "bulgur",
+   "parsley",
+   "tomato",
+   "mint",
+   "onion",
+   "lemon",
+   "olive oil",
+   "salt"
+  ],
+  "steps": [
+   "Soak bulgur in hot water for 10 minutes and drain.",
+   "Finely chop parsley, mint, tomato and onion.",
+   "Mix everything with lemon juice, olive oil and salt."
+  ],
+  "cuisine": "Lebanese"
+ },
+ {
+  "id": "quesadilla",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Empanada_flor_de_Calabaza.jpg/500px-Empanada_flor_de_Calabaza.jpg",
+  "name": "Chicken Quesadilla",
+  "emoji": "🫓",
+  "time": 15,
+  "category": "Lunch",
+  "ingredients": [
+   "tortilla",
+   "chicken",
+   "cheese",
+   "bell pepper",
+   "onion"
+  ],
+  "steps": [
+   "Sauté sliced pepper and onion.",
+   "Layer cheese, chicken and veggies on half a tortilla and fold.",
+   "Toast in a dry pan until crisp and melted."
+  ],
+  "cuisine": "Mexican"
+ },
+ {
+  "id": "tomato-soup",
+  "photo": "https://www.themealdb.com/images/media/meals/stpuws1511191310.jpg",
+  "name": "Tomato Soup",
+  "emoji": "🥫",
+  "time": 30,
+  "category": "Soup",
+  "ingredients": [
+   "tomato",
+   "onion",
+   "garlic",
+   "butter",
+   "stock",
+   "cream",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Sauté onion and garlic in butter.",
+   "Add tomatoes and stock; simmer 15 minutes.",
+   "Blend smooth, stir in cream and season."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "lentil-soup",
+  "photo": "https://www.themealdb.com/images/media/meals/58oia61564916529.jpg",
+  "name": "Red Lentil Soup",
+  "emoji": "🍲",
+  "time": 35,
+  "category": "Soup",
+  "ingredients": [
+   "lentil",
+   "onion",
+   "carrot",
+   "garlic",
+   "cumin",
+   "stock",
+   "lemon",
+   "olive oil",
+   "salt"
+  ],
+  "steps": [
+   "Sauté onion, carrot and garlic in olive oil.",
+   "Add rinsed lentils, cumin and stock.",
+   "Simmer 20–25 minutes until soft, then blend.",
+   "Finish with lemon juice and salt."
+  ],
+  "cuisine": "Turkish"
+ },
+ {
+  "id": "chicken-noodle-soup",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chicken_Noodle_Soup.jpg/500px-Chicken_Noodle_Soup.jpg",
+  "name": "Chicken Noodle Soup",
+  "emoji": "🍜",
+  "time": 40,
+  "category": "Soup",
+  "ingredients": [
+   "chicken",
+   "noodle",
+   "carrot",
+   "celery",
+   "onion",
+   "stock",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Simmer chicken in stock with onion, carrot and celery for 20 minutes.",
+   "Shred the chicken and return it to the pot.",
+   "Add noodles and cook until tender. Season."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "potato-soup",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Vichyssoise.jpg/500px-Vichyssoise.jpg",
+  "name": "Creamy Potato Soup",
+  "emoji": "🥔",
+  "time": 35,
+  "category": "Soup",
+  "ingredients": [
+   "potato",
+   "onion",
+   "butter",
+   "milk",
+   "stock",
+   "cheese",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Sauté onion in butter.",
+   "Add diced potatoes and stock; simmer until tender.",
+   "Mash partially, stir in milk and cheese, season."
+  ],
+  "cuisine": "Irish"
+ },
+ {
+  "id": "veggie-curry",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chana_masala.jpg/500px-Chana_masala.jpg",
+  "name": "Chickpea & Spinach Curry",
+  "emoji": "🥘",
+  "time": 30,
+  "category": "Dinner",
+  "ingredients": [
+   "chickpea",
+   "spinach",
+   "onion",
+   "garlic",
+   "tomato",
+   "curry powder",
+   "coconut milk",
+   "vegetable oil",
+   "rice"
+  ],
+  "steps": [
+   "Sauté onion and garlic, add curry powder.",
+   "Add tomatoes, chickpeas and coconut milk; simmer 15 minutes.",
+   "Stir in spinach until wilted. Serve with rice."
+  ],
+  "cuisine": "Indian"
+ },
+ {
+  "id": "salmon-rice",
+  "photo": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+  "name": "Pan-Seared Salmon with Rice",
+  "emoji": "🐟",
+  "time": 25,
+  "category": "Dinner",
+  "ingredients": [
+   "salmon",
+   "rice",
+   "lemon",
+   "garlic",
+   "butter",
+   "broccoli",
+   "salt",
+   "black pepper"
+  ],
+  "steps": [
+   "Cook rice and steam broccoli.",
+   "Season salmon and sear skin-side down 4 minutes, flip for 3.",
+   "Baste with butter, garlic and lemon. Serve together."
+  ],
+  "cuisine": "Japanese"
+ },
+ {
+  "id": "koshari",
+  "photo": "https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg",
+  "name": "Koshari",
+  "emoji": "🍲",
+  "time": 50,
+  "category": "Dinner",
+  "ingredients": [
+   "rice",
+   "lentil",
+   "pasta",
+   "chickpea",
+   "onion",
+   "tomato",
+   "garlic",
+   "vinegar",
+   "cumin",
+   "vegetable oil",
+   "salt"
+  ],
+  "steps": [
+   "Fry thinly sliced onions in oil until crispy; set aside.",
+   "Cook lentils, then cook rice with the lentils. Boil pasta separately.",
+   "Simmer tomatoes with garlic, cumin, vinegar and salt for the sauce.",
+   "Layer rice-lentils, pasta and chickpeas; top with sauce and crispy onions."
+  ],
+  "cuisine": "Egyptian"
+ },
+ {
+  "id": "baked-potato",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/BakedPotatoWithButter.jpg/500px-BakedPotatoWithButter.jpg",
+  "name": "Loaded Baked Potato",
+  "emoji": "🥔",
+  "time": 60,
+  "category": "Lunch",
+  "ingredients": [
+   "potato",
+   "butter",
+   "cheese",
+   "sour cream",
+   "bacon",
+   "salt"
+  ],
+  "steps": [
+   "Bake potatoes at 200°C / 400°F for about 50 minutes.",
+   "Split open, add butter and salt.",
+   "Top with cheese, sour cream and crumbled bacon."
+  ],
+  "cuisine": "British"
+ },
+ {
+  "id": "guacamole",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Guacamole_IMGP1271.jpg/500px-Guacamole_IMGP1271.jpg",
+  "name": "Guacamole",
+  "emoji": "🥑",
+  "time": 10,
+  "category": "Snack",
+  "ingredients": [
+   "avocado",
+   "lime",
+   "onion",
+   "tomato",
+   "cilantro",
+   "salt"
+  ],
+  "steps": [
+   "Mash avocados.",
+   "Mix in lime juice, chopped onion, tomato and cilantro.",
+   "Season with salt."
+  ],
+  "cuisine": "Mexican"
+ },
+ {
+  "id": "hummus",
+  "photo": "https://www.themealdb.com/images/media/meals/gpon5u1763801180.jpg",
+  "name": "Hummus",
+  "emoji": "🫘",
+  "time": 10,
+  "category": "Snack",
+  "ingredients": [
+   "chickpea",
+   "tahini",
+   "lemon",
+   "garlic",
+   "olive oil",
+   "salt"
+  ],
+  "steps": [
+   "Blend chickpeas, tahini, lemon juice, garlic and salt.",
+   "Add water until smooth.",
+   "Serve drizzled with olive oil."
+  ],
+  "cuisine": "Lebanese"
+ },
+ {
+  "id": "fruit-smoothie",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kiwi_Smoothie.jpg/500px-Kiwi_Smoothie.jpg",
+  "name": "Banana Berry Smoothie",
+  "emoji": "🥤",
+  "time": 5,
+  "category": "Snack",
+  "ingredients": [
+   "banana",
+   "berry",
+   "yogurt",
+   "milk",
+   "honey"
+  ],
+  "steps": [
+   "Add everything to a blender.",
+   "Blend until smooth and serve cold."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "banana-bread",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Banana_bread_slices.jpg/500px-Banana_bread_slices.jpg",
+  "name": "Banana Bread",
+  "emoji": "🍌",
+  "time": 70,
+  "category": "Dessert",
+  "ingredients": [
+   "banana",
+   "flour",
+   "egg",
+   "butter",
+   "sugar",
+   "baking soda",
+   "salt"
+  ],
+  "steps": [
+   "Heat oven to 175°C / 350°F.",
+   "Mash bananas and mix with melted butter, sugar and egg.",
+   "Fold in flour, baking soda and salt.",
+   "Bake in a loaf pan for about 55 minutes."
+  ],
+  "cuisine": "American"
+ },
+ {
+  "id": "rice-pudding",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/500px-Kheer_with_condensed_milk..JPG",
+  "name": "Rice Pudding",
+  "emoji": "🍮",
+  "time": 40,
+  "category": "Dessert",
+  "ingredients": [
+   "rice",
+   "milk",
+   "sugar",
+   "cinnamon",
+   "vanilla"
+  ],
+  "steps": [
+   "Simmer rice in milk, stirring often, for about 30 minutes.",
+   "Stir in sugar and vanilla.",
+   "Serve warm or cold with cinnamon on top."
+  ],
+  "cuisine": "British"
+ }
+]
