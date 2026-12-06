@@ -2,7 +2,7 @@
 I18N.it = {
   "lang.name": "Italiano",
   "lang.label": "Lingua",
-  "lang.recipeNote": "Nomi delle ricette, ingredienti e passaggi sono in inglese.",
+  "lang.recipeNote": "I passaggi e le quantità sono in inglese.",
 
   "splash.title": "Cucina con quello che hai",
   "splash.text": "Dicci cosa c'è nella tua cucina e Daily Meal trova ricette tra {count} piatti di {cuisines} cucine — con guide animate passo passo.",
@@ -316,5 +316,12 @@ I18N.it = {
   "shop.forMeals": "per {n} pasti",
   "shop.share": "Condividi lista",
   "shop.copied": "Lista della spesa copiata",
-  "shop.shareTitle": "Lista della spesa di Daily Meal"
+  "shop.shareTitle": "Lista della spesa di Daily Meal",
+  "region.Native American": "Nativa americana",
+  "region.South Asian": "Sud-asiatica",
+  "region.North American": "Nordamericana",
+  "region.East Asian": "Est-asiatica",
+  "region.Southeast Asian": "Del Sud-est asiatico",
+  "region.Central American": "Centroamericana",
+  "region.North African": "Nordafricana"
 };

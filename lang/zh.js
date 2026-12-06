@@ -2,7 +2,7 @@
 I18N.zh = {
   "lang.name": "中文",
   "lang.label": "语言",
-  "lang.recipeNote": "菜谱名称、食材和步骤均为英文。",
+  "lang.recipeNote": "烹饪步骤和用量为英文。",
 
   "splash.title": "有什么，做什么",
   "splash.text": "告诉我们你厨房里有什么，Daily Meal 会从 {cuisines} 种菜系的 {count} 道菜中为你找到菜谱，并附有分步动画指导。",
@@ -316,5 +316,12 @@ I18N.zh = {
   "shop.forMeals": "用于 {n} 餐",
   "shop.share": "分享清单",
   "shop.copied": "购物清单已复制",
-  "shop.shareTitle": "Daily Meal 购物清单"
+  "shop.shareTitle": "Daily Meal 购物清单",
+  "region.Native American": "美洲原住民",
+  "region.South Asian": "南亚",
+  "region.North American": "北美",
+  "region.East Asian": "东亚",
+  "region.Southeast Asian": "东南亚",
+  "region.Central American": "中美洲",
+  "region.North African": "北非"
 };

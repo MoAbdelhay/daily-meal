@@ -2,7 +2,7 @@
 I18N.ar = {
   "lang.name": "العربية",
   "lang.label": "اللغة",
-  "lang.recipeNote": "أسماء الوصفات والمكونات والخطوات باللغة الإنجليزية.",
+  "lang.recipeNote": "خطوات الطهي والمقادير باللغة الإنجليزية.",
 
   "splash.title": "اطبخ بما لديك",
   "splash.text": "أخبرنا بما في مطبخك وسيجد لك Daily Meal وصفات من بين {count} طبقًا من {cuisines} مطبخًا — مع أدلة متحركة خطوة بخطوة.",
@@ -316,5 +316,12 @@ I18N.ar = {
   "shop.forMeals": "لـ {n} وجبات",
   "shop.share": "مشاركة القائمة",
   "shop.copied": "تم نسخ قائمة التسوق",
-  "shop.shareTitle": "قائمة تسوق Daily Meal"
+  "shop.shareTitle": "قائمة تسوق Daily Meal",
+  "region.Native American": "أمريكي أصلي",
+  "region.South Asian": "جنوب آسيوي",
+  "region.North American": "أمريكي شمالي",
+  "region.East Asian": "شرق آسيوي",
+  "region.Southeast Asian": "جنوب شرق آسيوي",
+  "region.Central American": "أمريكي أوسطي",
+  "region.North African": "شمال أفريقي"
 };

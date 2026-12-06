@@ -243,7 +243,7 @@ function mealRow(r, di, slot) {
         <span class="plan-thumb">${photoHtml(r)}</span>
         <span class="plan-meal-text">
           <span class="plan-slot-label">${slot.emoji} ${slotLabel(slot.id)}</span>
-          <strong>${escapeHtml(r.name)}</strong>
+          <strong>${escapeHtml(recipeName(r))}</strong>
           <small>${t("card.min", { n: r.time })} · ${r.kcal} ${t("detail.kcal")} · <span class="flag-i">${flag(r.cuisine)}</span> ${escapeHtml(cuisineName(r.cuisine))}</small>
         </span>
       </button>
@@ -295,19 +295,19 @@ function renderShopping() {
           <input type="checkbox" data-shop="${escapeHtml(it.n)}" ${checked.has(it.n) ? "checked" : ""}>
           <span class="shop-check" aria-hidden="true"></span>
           <span class="shop-text">
-            <strong>${escapeHtml(cap(it.n))}</strong>
+            <strong>${escapeHtml(cap(ingName(it.n)))}</strong>
             <small>${escapeHtml(it.lines.join(" · "))}${it.meals.size > 1 ? ` · ${t("shop.forMeals", { n: it.meals.size })}` : ""}</small>
           </span>
         </label>
       </li>`).join("")}</ul>
-    ${have.length ? `<p class="shop-have">✓ ${escapeHtml(t("shop.have", { list: have.slice(0, 12).join(", ") + (have.length > 12 ? "…" : "") }))}</p>` : ""}`;
+    ${have.length ? `<p class="shop-have">✓ ${escapeHtml(t("shop.have", { list: have.slice(0, 12).map(ingName).join(", ") + (have.length > 12 ? "…" : "") }))}</p>` : ""}`;
 }
 
 async function shareShoppingList() {
   const { items } = shoppingList();
   const checked = shopChecked();
   const text = `${t("shop.shareTitle")} — ${weekRangeText()}\n\n` +
-    items.filter(it => !checked.has(it.n)).map(it => `☐ ${cap(it.n)} (${it.lines.join("; ")})`).join("\n");
+    items.filter(it => !checked.has(it.n)).map(it => `☐ ${cap(ingName(it.n))} (${it.lines.join("; ")})`).join("\n");
   try {
     if (navigator.share) await navigator.share({ title: t("shop.shareTitle"), text });
     else { await navigator.clipboard.writeText(text); toast(t("shop.copied")); }
@@ -316,15 +316,15 @@ async function shareShoppingList() {
 
 // Opens the "Add to plan" sheet for the recipe being viewed.
 function openPlanSheet(recipe) {
-  planEls.planSheetRecipe.textContent = `${recipe.name} · ${weekRangeText()}`;
+  planEls.planSheetRecipe.textContent = `${recipeName(recipe)} · ${weekRangeText()}`;
   planEls.planSheetGrid.innerHTML = weekDays().map((d, di) => {
     const day = planFor(dayKey(d));
     return `<div class="pick-day">
         <span class="pick-day-name">${escapeHtml(new Intl.DateTimeFormat(intlLocale(), { weekday: "short", day: "numeric" }).format(d))}</span>
         ${PLAN_SLOTS.map(s => {
           const cur = byId(day[s.id]);
-          return `<button type="button" class="pick-slot${cur ? " filled" : ""}${cur?.id === recipe.id ? " this" : ""}" data-pick-day="${di}" data-pick-slot="${s.id}" title="${cur ? escapeHtml(cur.name) : ""}">
-              <span>${s.emoji}</span><small>${cur ? escapeHtml(cur.name) : slotLabel(s.id)}</small>
+          return `<button type="button" class="pick-slot${cur ? " filled" : ""}${cur?.id === recipe.id ? " this" : ""}" data-pick-day="${di}" data-pick-slot="${s.id}" title="${cur ? escapeHtml(recipeName(cur)) : ""}">
+              <span>${s.emoji}</span><small>${cur ? escapeHtml(recipeName(cur)) : slotLabel(s.id)}</small>
             </button>`;
         }).join("")}
       </div>`;

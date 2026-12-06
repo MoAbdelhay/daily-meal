@@ -299,5 +299,5 @@ const SCENES = {
 
 function cookScene(action) {
   const body = SCENES[action] || SCENES.mix;
-  return `<svg class="scene scene-${action}" viewBox="0 0 240 180" role="img" aria-label="${COOK_ACTIONS[action]?.label || "Cook"} animation">${atomicBackdrop(action)}${body}</svg>`;
+  return `<svg class="scene scene-${action}" viewBox="0 0 240 180" role="img" aria-label="${typeof t === "function" ? t(`action.${action}.label`) : COOK_ACTIONS[action]?.label || "Cook"}">${atomicBackdrop(action)}${body}</svg>`;
 }

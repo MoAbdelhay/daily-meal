@@ -613,7 +613,7 @@ a { color: inherit; }
 @keyframes toast-in { from { transform: translate(-50%, 20px) scale(0.9); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, .tab-blob { transition: none !important; animation-duration: 0.01ms !important; }
+  *:not(.scene, .scene *), .tab-blob { transition: none !important; animation-duration: 0.01ms !important; }
 }
 
 /* Flags: Windows has no flag emoji, so use Noto Color Emoji just for these. */
@@ -827,3 +827,29 @@ a { color: inherit; }
 
 /* Five tabs: keep labels on one line on small phones */
 .tabbar .tab span:not(.dot-badge) { white-space: nowrap; font-size: 0.68rem; }
+
+/* ---------- Welcome screen: exactly one screen, big logo, no scrolling ---------- */
+.splash, .native .splash {
+  height: 100vh; height: 100dvh; min-height: 0;
+  box-sizing: border-box; overflow: hidden;
+  padding: calc(18px + var(--sat, 0px)) 24px calc(18px + var(--sab, 0px));
+}
+@media (min-width: 600px) { .splash, .native .splash { min-height: 0; height: calc(100vh - 56px); } }
+.splash-text { display: flex; flex-direction: column; align-items: center; text-align: center; flex: none; }
+.splash-logo {
+  width: auto; height: clamp(130px, 30dvh, 270px); max-width: 78vw; object-fit: contain;
+  margin: clamp(26px, 5dvh, 48px) auto clamp(12px, 2.4dvh, 22px);
+}
+.splash h1 { font-size: clamp(1.55rem, 4.2dvh, 2.5rem); max-width: none; margin: 0 0 clamp(6px, 1.2dvh, 12px); }
+.splash p { font-size: clamp(0.8rem, 1.9dvh, 0.95rem); max-width: 34ch; }
+.dots { justify-content: center; margin-top: clamp(8px, 1.6dvh, 18px); }
+.splash-plate-wrap { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: clamp(8px, 2dvh, 20px) 0; }
+.splash-plate { height: 100%; width: auto; max-height: 250px; aspect-ratio: 1; margin: 0; }
+.splash-plate span { font-size: min(120px, 14dvh); }
+.get-started { flex: none; position: relative; }
+[dir="rtl"] .get-started .arrow { right: auto; left: 8px; }
+@media (max-height: 560px) { .splash-plate-wrap { display: none; } .splash-text { flex: 1; justify-content: center; } }
+
+/* Recipe page in another language: the English name (steps are in English) and translated ingredient names. */
+.orig-name { margin: -4px 0 6px; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+.ing-tr { font-weight: 700; margin-inline-end: 4px; }

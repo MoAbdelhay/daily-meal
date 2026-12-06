@@ -2,7 +2,7 @@
 I18N.ru = {
   "lang.name": "Русский",
   "lang.label": "Язык",
-  "lang.recipeNote": "Названия рецептов, ингредиенты и шаги — на английском.",
+  "lang.recipeNote": "Шаги приготовления и количества указаны на английском.",
 
   "splash.title": "Готовьте из того, что есть",
   "splash.text": "Расскажите, что есть у вас на кухне, и Daily Meal подберёт рецепты среди блюд ({count}) из кухонь мира ({cuisines}) — с пошаговыми анимированными подсказками.",
@@ -316,5 +316,12 @@ I18N.ru = {
   "shop.forMeals": "блюд: {n}",
   "shop.share": "Поделиться списком",
   "shop.copied": "Список покупок скопирован",
-  "shop.shareTitle": "Список покупок Daily Meal"
+  "shop.shareTitle": "Список покупок Daily Meal",
+  "region.Native American": "Индейская",
+  "region.South Asian": "Южноазиатская",
+  "region.North American": "Североамериканская",
+  "region.East Asian": "Восточноазиатская",
+  "region.Southeast Asian": "Юго-Восточной Азии",
+  "region.Central American": "Центральноамериканская",
+  "region.North African": "Североафриканская"
 };

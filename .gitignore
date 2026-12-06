@@ -7,3 +7,4 @@ android/app/build/
 .DS_Store
 tools/.cache/
 dist/
+lang/recipes/*/

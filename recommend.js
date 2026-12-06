@@ -177,7 +177,7 @@ function reasonFor(s, p, slot) {
       ["slot", parts.slot ? 0.2 : 0],
     ].sort((x, y) => y[1] - x[1]);
     const top = candidates[0][1] > 0 ? candidates[0][0] : "diet";
-    if (top === "because") return t("fy.because", { name: twin.name });
+    if (top === "because") return t("fy.because", { name: recipeName(twin) });
     if (top === "cuisine") return t("fy.cuisine", { cuisine: cuisineName(r.cuisine) });
     if (top === "pantry") return t("fy.pantry");
     if (top === "slot") return t(`fy.${slot.id}`);

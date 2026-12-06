@@ -2,7 +2,7 @@
 I18N.hi = {
   "lang.name": "हिन्दी",
   "lang.label": "भाषा",
-  "lang.recipeNote": "रेसिपी के नाम, सामग्री और चरण अंग्रेज़ी में हैं।",
+  "lang.recipeNote": "पकाने के चरण और मात्राएँ अंग्रेज़ी में हैं।",
 
   "splash.title": "जो है, उसी से पकाएँ",
   "splash.text": "बताइए आपकी रसोई में क्या है, और Daily Meal {cuisines} व्यंजन शैलियों की {count} डिशों में से आपके लिए रेसिपी ढूँढेगा — चरण-दर-चरण एनिमेटेड गाइड के साथ।",
@@ -316,5 +316,12 @@ I18N.hi = {
   "shop.forMeals": "{n} भोजनों के लिए",
   "shop.share": "लिस्ट शेयर करें",
   "shop.copied": "शॉपिंग लिस्ट कॉपी हो गई",
-  "shop.shareTitle": "Daily Meal शॉपिंग लिस्ट"
+  "shop.shareTitle": "Daily Meal शॉपिंग लिस्ट",
+  "region.Native American": "मूल अमेरिकी",
+  "region.South Asian": "दक्षिण एशियाई",
+  "region.North American": "उत्तर अमेरिकी",
+  "region.East Asian": "पूर्वी एशियाई",
+  "region.Southeast Asian": "दक्षिण-पूर्व एशियाई",
+  "region.Central American": "मध्य अमेरिकी",
+  "region.North African": "उत्तर अफ़्रीकी"
 };

@@ -3,7 +3,7 @@
 I18N.en = {
   "lang.name": "English",
   "lang.label": "Language",
-  "lang.recipeNote": "Recipe names, ingredients and steps are in English.",
+  "lang.recipeNote": "Cooking steps and amounts are in English.",
 
   "splash.title": "Cook With What You Have",
   "splash.text": "Tell us what's in your kitchen and Daily Meal finds recipes from {count} dishes across {cuisines} cuisines — with step-by-step animated guides.",
@@ -316,5 +316,12 @@ I18N.en = {
   "shop.forMeals": "for {n} meals",
   "shop.share": "Share list",
   "shop.copied": "Shopping list copied",
-  "shop.shareTitle": "Daily Meal shopping list"
+  "shop.shareTitle": "Daily Meal shopping list",
+  "region.Native American": "Native American",
+  "region.South Asian": "South Asian",
+  "region.North American": "North American",
+  "region.East Asian": "East Asian",
+  "region.Southeast Asian": "Southeast Asian",
+  "region.Central American": "Central American",
+  "region.North African": "North African"
 };

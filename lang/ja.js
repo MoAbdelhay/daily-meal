@@ -2,7 +2,7 @@
 I18N.ja = {
   "lang.name": "日本語",
   "lang.label": "言語",
-  "lang.recipeNote": "レシピ名・材料・手順は英語で表示されます。",
+  "lang.recipeNote": "調理手順と分量は英語で表示されます。",
 
   "splash.title": "家にあるもので料理しよう",
   "splash.text": "キッチンにある食材を教えてください。Daily Mealが{cuisines}種類の料理ジャンル、{count}品の中からレシピを探し、アニメーション付きの手順でご案内します。",
@@ -316,5 +316,12 @@ I18N.ja = {
   "shop.forMeals": "{n}食分",
   "shop.share": "リストを共有",
   "shop.copied": "買い物リストをコピーしました",
-  "shop.shareTitle": "Daily Meal 買い物リスト"
+  "shop.shareTitle": "Daily Meal 買い物リスト",
+  "region.Native American": "アメリカ先住民",
+  "region.South Asian": "南アジア",
+  "region.North American": "北米",
+  "region.East Asian": "東アジア",
+  "region.Southeast Asian": "東南アジア",
+  "region.Central American": "中米",
+  "region.North African": "北アフリカ"
 };

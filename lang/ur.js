@@ -2,7 +2,7 @@
 I18N.ur = {
   "lang.name": "اردو",
   "lang.label": "زبان",
-  "lang.recipeNote": "ترکیبوں کے نام، اجزاء اور مراحل انگریزی میں ہیں۔",
+  "lang.recipeNote": "پکانے کے مراحل اور مقداریں انگریزی میں ہیں۔",
 
   "splash.title": "جو موجود ہے اسی سے پکائیں",
   "splash.text": "ہمیں بتائیں آپ کے کچن میں کیا ہے، اور Daily Meal {cuisines} کھانوں کی {count} ڈشز میں سے آپ کے لیے ترکیبیں ڈھونڈے گا — مرحلہ وار اینیمیٹڈ رہنمائی کے ساتھ۔",
@@ -316,5 +316,12 @@ I18N.ur = {
   "shop.forMeals": "{n} کھانوں کے لیے",
   "shop.share": "فہرست شیئر کریں",
   "shop.copied": "خریداری کی فہرست کاپی ہو گئی",
-  "shop.shareTitle": "Daily Meal خریداری کی فہرست"
+  "shop.shareTitle": "Daily Meal خریداری کی فہرست",
+  "region.Native American": "مقامی امریکی",
+  "region.South Asian": "جنوبی ایشیائی",
+  "region.North American": "شمالی امریکی",
+  "region.East Asian": "مشرقی ایشیائی",
+  "region.Southeast Asian": "جنوب مشرقی ایشیائی",
+  "region.Central American": "وسطی امریکی",
+  "region.North African": "شمالی افریقی"
 };

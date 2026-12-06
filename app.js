@@ -83,7 +83,10 @@ const FLAGS = {
   "Southeast Asian": "🌏", "East Asian": "🌏", "South Asian": "🌏", "West African": "🌍", "East African": "🌍",
   "North African": "🌍", "Southern African": "🌍", "Eastern European": "🇪🇺", "Western European": "🇪🇺",
   "Central European": "🇪🇺", "Southern European": "🇪🇺", "Northern European": "🇪🇺", Balkan: "🇪🇺",
-  "Central Asian": "🌏", Oceanian: "🌏", "Pacific Islander": "🌺", "New Zealand": "🇳🇿", Kiwi: "🇳🇿"
+  "Central Asian": "🌏", Oceanian: "🌏", "Pacific Islander": "🌺", "New Zealand": "🇳🇿", Kiwi: "🇳🇿",
+  Rwandan: "🇷🇼", Antiguan: "🇦🇬", Aruban: "🇦🇼", Libyan: "🇱🇾", Botswanan: "🇧🇼", Gambian: "🇬🇲", Zambian: "🇿🇲",
+  Angolan: "🇦🇴", Caymanian: "🇰🇾", Chadian: "🇹🇩", Azerbaijani: "🇦🇿", Liberian: "🇱🇷", Togolese: "🇹🇬", Bahamian: "🇧🇸",
+  Surinamese: "🇸🇷", Malawian: "🇲🇼", Andorran: "🇦🇩", "Native American": "🪶"
 };
 const flag = c => FLAGS[c] || "🌐";
 
@@ -202,7 +205,7 @@ function normalize(raw) {
   const s = raw.toLowerCase().trim().replace(/\s+/g, " ");
   if (!s) return "";
   if (ALIASES[s]) return ALIASES[s];
-  const local = QUICK_PICKS.find(p => t(`ing.${p}`).toLowerCase() === s);
+  const local = QUICK_PICKS.find(p => t(`ing.${p}`).toLowerCase() === s) || ingFromLocal(s);
   if (local) return local;
   if (KNOWN_INGREDIENTS.has(s)) return s;
   const words = s.split(" ");
@@ -358,7 +361,7 @@ function recommendations() {
 
 function photoHtml(recipe, className = "") {
   if (!recipe.photo) return `<span class="photo-fallback">${recipe.emoji}</span>`;
-  return `<img class="${className}" src="${escapeHtml(recipe.photo)}" alt="${escapeHtml(recipe.name)}" loading="lazy" decoding="async"
+  return `<img class="${className}" src="${escapeHtml(recipe.photo)}" alt="${escapeHtml(recipeName(recipe))}" loading="lazy" decoding="async"
     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'photo-fallback',textContent:'${recipe.emoji}'}))">`;
 }
 
@@ -403,10 +406,10 @@ function renderCard(a, { showMatch = state.pantry.length > 0 } = {}) {
   card.className = "food-card glass";
   card.tabIndex = 0;
   card.setAttribute("role", "link");
-  card.setAttribute("aria-label", recipe.name);
+  card.setAttribute("aria-label", recipeName(recipe));
 
   let badge = "";
-  if (unsafe.length) badge = `<span class="food-badge warn glass">${escapeHtml(t("card.contains", { x: unsafe[0] }))}</span>`;
+  if (unsafe.length) badge = `<span class="food-badge warn glass">${escapeHtml(t("card.contains", { x: ingName(unsafe[0]) }))}</span>`;
   else if (offDiet) badge = `<span class="food-badge warn glass">${t("card.notDiet")}</span>`;
   else if (showMatch) badge = missing.length === 0
     ? `<span class="food-badge ready glass">${t("card.ready")}</span>`
@@ -426,12 +429,12 @@ function renderCard(a, { showMatch = state.pantry.length > 0 } = {}) {
     </div>
     <div class="food-info">
       <div>
-        <h3 class="serif">${escapeHtml(recipe.name)}</h3>
+        <h3 class="serif">${escapeHtml(recipeName(recipe))}</h3>
         <div class="food-sub"><span class="flag-i">${flag(recipe.cuisine)}</span> ${escapeHtml(cuisineName(recipe.cuisine))} · ${typeName(recipe.type)}</div>
       </div>
       <div class="food-right">${right}</div>
     </div>
-    ${showMatch && missing.length && a.ok ? `<div class="food-missing">${escapeHtml(t("card.need", { list: missing.slice(0, 4).join(", ") + (missing.length > 4 ? "…" : "") }))}</div>` : ""}`;
+    ${showMatch && missing.length && a.ok ? `<div class="food-missing">${escapeHtml(t("card.need", { list: missing.slice(0, 4).map(ingName).join(", ") + (missing.length > 4 ? "…" : "") }))}</div>` : ""}`;
 
   const open = () => go(`recipe/${recipe.id}`);
   card.addEventListener("click", open);
@@ -472,7 +475,7 @@ function renderHome() {
   }
 
   els.chips.replaceChildren(...state.pantry.map(item =>
-    chip(item, () => {
+    chip(ingName(item), () => {
       state.pantry = state.pantry.filter(p => p !== item);
       homeLimit = PAGE;
       saveState();
@@ -541,6 +544,19 @@ function renderHome() {
 
 // ---------- Explore ----------
 
+// Search matches English and, when loaded, the translated recipe and ingredient names.
+const searchCache = new Map();
+function searchText(r) {
+  if (LANG === "en" || !RECIPE_TR[LANG]) return r._search;
+  const key = `${LANG}|${r.id}`;
+  let text = searchCache.get(key);
+  if (!text) {
+    text = `${r._search} ${recipeName(r)} ${cuisineName(r.cuisine)} ${r._ings.map(ingName).join(" ")}`.toLocaleLowerCase();
+    searchCache.set(key, text);
+  }
+  return text;
+}
+
 function renderExplore() {
   const browsing = !explore.query && !explore.cuisine;
   els.cuisineGrid.hidden = !browsing;
@@ -562,10 +578,10 @@ function renderExplore() {
     return;
   }
 
-  const tokens = explore.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const tokens = explore.query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const pool = RECIPES
     .filter(r => !explore.cuisine || r.cuisine === explore.cuisine)
-    .filter(r => tokens.every(t => r._search.includes(t)))
+    .filter(r => { const text = searchText(r); return tokens.every(tok => text.includes(tok)); })
     .map(analyze);
   const safe = pool.filter(a => a.ok);
   const hidden = pool.length - safe.length;
@@ -627,7 +643,7 @@ function renderForYou() {
       <div class="fy-img">${photoHtml(r)}<span class="food-kcal glass">🔥 ${r.kcal} ${t("detail.kcal")}</span></div>
       <div class="fy-body">
         <span class="fy-reason">✨ ${escapeHtml(reason)}</span>
-        <strong class="fy-name serif">${escapeHtml(r.name)}</strong>
+        <strong class="fy-name serif">${escapeHtml(recipeName(r))}</strong>
         <span class="fy-meta"><span class="flag-i">${flag(r.cuisine)}</span> ${escapeHtml(cuisineName(r.cuisine))} · ${t("card.min", { n: r.time })}</span>
       </div>`;
     card.addEventListener("click", () => go(`recipe/${r.id}`));
@@ -693,8 +709,8 @@ function renderDetail(recipe) {
   const desc = state.pantry.length
     ? a.missing.length
       ? t("detail.descMissing", { have: a.have.length, total, list: escapeHtml(a.missing.length > 6
-          ? t("detail.andMore", { list: a.missing.slice(0, 6).join(", ") })
-          : listText(a.missing)) })
+          ? t("detail.andMore", { list: a.missing.slice(0, 6).map(ingName).join(", ") })
+          : listText(a.missing.map(ingName))) })
       : t("detail.descReady", { n: recipe.time })
     : t("detail.descNone", { cuisine: escapeHtml(cuisineName(recipe.cuisine)), type: typeName(recipe.type), n: recipe.time });
 
@@ -703,7 +719,8 @@ function renderDetail(recipe) {
   const seen = new Set();
   const rows = recipe.ingredients.filter(i => !seen.has(i.t) && seen.add(i.t)).map(i => {
     const s = status(i.n);
-    return `<li class="ing-row ${s}"><span class="ing-icon">${icon[s]}</span><span>${escapeHtml(i.t)}</span></li>`;
+    const tr = LANG !== "en" && ingName(i.n) !== i.n ? `<b class="ing-tr">${escapeHtml(ingName(i.n))}</b> ` : "";
+    return `<li class="ing-row ${s}"><span class="ing-icon">${icon[s]}</span><span>${tr}${escapeHtml(i.t)}</span></li>`;
   }).join("");
 
   const steps = recipe.steps.map(s => {
@@ -722,15 +739,16 @@ function renderDetail(recipe) {
     <div class="detail-hero"><div class="plate photo-plate">${photoHtml(recipe)}</div></div>
     <div class="detail-card">
       <div class="detail-title-row">
-        <h2 class="serif">${escapeHtml(recipe.name)}</h2>
+        <h2 class="serif">${escapeHtml(recipeName(recipe))}</h2>
         <div class="ring" style="--p:${pct}" aria-label="${t("detail.ringAria", { n: pct })}"><span>${pct}%</span></div>
       </div>
+      ${recipeName(recipe) !== recipe.name ? `<p class="orig-name">${escapeHtml(recipe.name)}</p>` : ""}
       <div class="detail-meta"><span class="flag-i">${flag(recipe.cuisine)}</span> ${escapeHtml(cuisineName(recipe.cuisine))} · ${typeName(recipe.type)} · ${t("card.min", { n: recipe.time })} · ${t("detail.serves", { n: recipe.servings })}</div>
       ${LANG !== "en" ? `<p class="lang-note">🌐 ${t("lang.recipeNote")}</p>` : ""}
       ${dietTags(recipe)}
       <button type="button" class="plan-add-btn glass" data-plan-add>${t("plan.add")}</button>
       ${rateRow(recipe)}
-      ${a.unsafe.length ? `<div class="unsafe-note">${t("detail.unsafe", { list: escapeHtml(listText(a.unsafe)) })}</div>` : ""}
+      ${a.unsafe.length ? `<div class="unsafe-note">${t("detail.unsafe", { list: escapeHtml(listText(a.unsafe.map(ingName))) })}</div>` : ""}
       ${a.offDiet ? `<div class="unsafe-note">${escapeHtml(t("detail.offDiet", { list: listText(DIETS.filter(d => state.diets.includes(d.id) && !fitsDiet(recipe, d)).map(dietName)) }))}</div>` : ""}
 
       <h3>${t("detail.nutrition")}</h3>
@@ -765,7 +783,7 @@ const cook = { recipe: null, step: 0, timer: null, wakeLock: null };
 function openCook(recipe) {
   cook.recipe = recipe;
   cook.step = 0;
-  els.cookRecipe.textContent = recipe.name;
+  els.cookRecipe.textContent = recipeName(recipe);
   renderCookStep(true);
   navigator.wakeLock?.request("screen").then(l => { cook.wakeLock = l; }).catch(() => {});
 }
@@ -892,7 +910,7 @@ function allergyLabels() {
   return [
     ...DIETS.filter(d => state.diets.includes(d.id)).map(dietName),
     ...ALLERGENS.filter(a => state.allergies.includes(a.id)).map(a => t("diet.no", { x: allergenName(a).split(" /")[0].toLocaleLowerCase(intlLocale()) })),
-    ...state.avoid.map(x => t("diet.no", { x }))
+    ...state.avoid.map(x => t("diet.no", { x: ingName(x) }))
   ];
 }
 
@@ -932,7 +950,7 @@ function renderAllergies() {
       <input type="checkbox" value="${a.id}" aria-label="${allergenName(a)}" ${state.allergies.includes(a.id) ? "checked" : ""}>
       <span class="allergen-emoji">${a.emoji}</span>
       <span class="allergen-name">${allergenName(a)}</span>
-      <span class="allergen-examples">${a.terms.slice(0, 3).join(", ")}…</span>
+      <span class="allergen-examples">${escapeHtml(a.terms.slice(0, 3).map(ingName).join(", "))}…</span>
       <span class="allergen-check" aria-hidden="true"></span>`;
     label.querySelector("input").addEventListener("change", e => {
       state.allergies = e.target.checked ? [...state.allergies, a.id] : state.allergies.filter(id => id !== a.id);
@@ -943,7 +961,7 @@ function renderAllergies() {
   }));
 
   els.avoidChips.replaceChildren(...state.avoid.map(item =>
-    chip(item, () => { state.avoid = state.avoid.filter(x => x !== item); saveState(); renderAllergies(); })
+    chip(ingName(item), () => { state.avoid = state.avoid.filter(x => x !== item); saveState(); renderAllergies(); })
   ));
 
   const active = getBlockGroups().length || state.diets.length;
@@ -951,7 +969,7 @@ function renderAllergies() {
   const conflicts = state.pantry.filter(isBlocked);
   els.impact.innerHTML = active
     ? `${t("diet.impact", { fit: fmt(RECIPES.length - excluded), total: fmt(RECIPES.length), hidden: fmt(excluded) })}
-       ${conflicts.length ? `<span class="conflict">${escapeHtml(t("diet.conflict", { list: listText(conflicts) }))}</span>` : ""}`
+       ${conflicts.length ? `<span class="conflict">${escapeHtml(t("diet.conflict", { list: listText(conflicts.map(ingName)) }))}</span>` : ""}`
     : t("diet.impactNone", { n: fmt(RECIPES.length) });
   renderAllergyBadge();
   renderHistoryInfo();
@@ -1035,9 +1053,13 @@ if (navigator.userAgentData?.brands?.some(b => /Chromium/i.test(b.brand))) {
   document.documentElement.classList.add("liquid-ok");
 }
 
-els.datalist.replaceChildren(...Object.entries(INGREDIENT_COUNTS)
-  .filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1]).slice(0, 700)
-  .map(([n]) => Object.assign(document.createElement("option"), { value: n })));
+// Ingredient suggestions while typing, in the current language (typed names are mapped back to English).
+function renderIngredientOptions() {
+  els.datalist.replaceChildren(...Object.entries(INGREDIENT_COUNTS)
+    .filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1]).slice(0, 700)
+    .map(([n]) => Object.assign(document.createElement("option"), { value: ingName(n) })));
+}
+renderIngredientOptions();
 
 // ---------- Language ----------
 
@@ -1061,6 +1083,7 @@ for (const select of [$("lang-select"), $("splash-lang")]) {
 // Re-draw the current screen in the new language, keeping the scroll position and cooking progress.
 langListeners.push(() => {
   renderLanguageText();
+  renderIngredientOptions();
   cuisineNameCache.clear();
   if (currentView === "cook") { renderCookStep(true); return; }
   const y = window.scrollY;
@@ -1071,6 +1094,8 @@ langListeners.push(() => {
 initPlanner();
 applyStaticText();
 renderLanguageText();
+// Recipe names for a non-English language load in the background, then the screen redraws.
+loadRecipeTranslations(LANG).then(() => { if (RECIPE_TR[LANG]) langListeners.forEach(fn => fn(LANG)); });
 const splashRecipe = RECIPES.find(r => r.id === "tabbouleh") || RECIPES.find(r => r.photo);
 document.querySelector(".splash-plate").innerHTML = photoHtml(splashRecipe);
 
@@ -1197,10 +1222,10 @@ els.views.cook.addEventListener("touchend", e => {
 els.share.addEventListener("click", async () => {
   if (!currentRecipe) return;
   const r = currentRecipe;
-  const text = `${r.name} (${cuisineName(r.cuisine)})\n\n${t("detail.shareIngredients")}:\n${r.ingredients.map(i => `• ${i.t}`).join("\n")}\n\n${t("detail.shareSteps")}:\n` +
+  const text = `${recipeName(r)} (${cuisineName(r.cuisine)})\n\n${t("detail.shareIngredients")}:\n${r.ingredients.map(i => `• ${i.t}`).join("\n")}\n\n${t("detail.shareSteps")}:\n` +
     r.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
   try {
-    if (navigator.share) await navigator.share({ title: r.name, text });
+    if (navigator.share) await navigator.share({ title: recipeName(r), text });
     else { await navigator.clipboard.writeText(text); toast(t("detail.copied")); }
   } catch { /* cancelled */ }
 });

@@ -152,9 +152,9 @@
 .an-sparkle .sp3 { transform-origin: 191px 122px; animation-delay: 1s; }
 @keyframes twinkle { 0%, 100% { transform: scale(0.3) rotate(0); opacity: 0.2; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
-}
+/* The cooking motions are the instructions themselves, so they keep playing even when the phone asks
+   for reduced motion (Android battery saver and "Remove animations" switch that on). Only the
+   decorative backdrop below stops. */
 
 /* ---------- 1950s Atomic Age styling ---------- */
 .scene .o { stroke: #2B2D42; stroke-width: 2.6px; stroke-linejoin: round; stroke-linecap: round; }

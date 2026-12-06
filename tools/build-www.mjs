@@ -15,7 +15,11 @@ for (const f of ["styles.css", "animations.css", "animations.js", "app.js", "ing
 }
 cpSync(join(root, "data"), join(out, "data"), { recursive: true });
 cpSync(join(root, "img"), join(out, "img"), { recursive: true });
-cpSync(join(root, "lang"), join(out, "lang"), { recursive: true });
+// Interface text plus one merged recipe-name file per language (not the translators' source chunks).
+cpSync(join(root, "lang"), join(out, "lang"), {
+  recursive: true,
+  filter: src => !/[\\/]lang[\\/](src|recipes[\\/][a-z]{2})([\\/]|$)/.test(src),
+});
 
 // Bundle Latin font files from @fontsource. Phones have their own colour emoji (with flags),
 // so Noto Color Emoji is left out.

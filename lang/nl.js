@@ -2,7 +2,7 @@
 I18N.nl = {
   "lang.name": "Nederlands",
   "lang.label": "Taal",
-  "lang.recipeNote": "Receptnamen, ingrediënten en stappen zijn in het Engels.",
+  "lang.recipeNote": "Bereidingsstappen en hoeveelheden zijn in het Engels.",
 
   "splash.title": "Kook met wat je hebt",
   "splash.text": "Vertel ons wat er in je keuken ligt en Daily Meal vindt recepten uit {count} gerechten van {cuisines} keukens — met geanimeerde stap-voor-stapgidsen.",
@@ -316,5 +316,12 @@ I18N.nl = {
   "shop.forMeals": "voor {n} maaltijden",
   "shop.share": "Lijst delen",
   "shop.copied": "Boodschappenlijst gekopieerd",
-  "shop.shareTitle": "Daily Meal boodschappenlijst"
+  "shop.shareTitle": "Daily Meal boodschappenlijst",
+  "region.Native American": "Inheems-Amerikaans",
+  "region.South Asian": "Zuid-Aziatisch",
+  "region.North American": "Noord-Amerikaans",
+  "region.East Asian": "Oost-Aziatisch",
+  "region.Southeast Asian": "Zuidoost-Aziatisch",
+  "region.Central American": "Midden-Amerikaans",
+  "region.North African": "Noord-Afrikaans"
 };
