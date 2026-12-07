@@ -1,7 +1,7 @@
 // Interface languages. Text lives in lang/<code>.js; each file fills I18N.<code>.
 // Recipes themselves (names, ingredients, steps) stay in English.
 const I18N = {};
-const LANGS = ["en", "ar", "fr", "hi", "ur", "ru", "it", "de", "nl", "ja", "zh"];
+const LANGS = ["en", "es", "pt", "ar", "fr", "hi", "ur", "ru", "it", "de", "nl", "ja", "zh"];
 const RTL_LANGS = new Set(["ar", "ur"]);
 const LANG_KEY = "dailyMeal.lang";
 
@@ -15,8 +15,8 @@ let LANG = (() => {
   return "en";
 })();
 
-// Locale for Intl APIs ("zh" alone is ambiguous; the app uses Simplified Chinese).
-const intlLocale = () => (LANG === "zh" ? "zh-CN" : LANG);
+// Locale for Intl APIs ("zh" alone is ambiguous; the app uses Simplified Chinese and Brazilian Portuguese).
+const intlLocale = () => (LANG === "zh" ? "zh-CN" : LANG === "pt" ? "pt-BR" : LANG);
 
 // t("home.found", { n: 12 }) → "12 found", in the current language, falling back to English.
 function t(key, vars) {
@@ -34,7 +34,7 @@ function listJoin(items) {
 // Fill every element marked in index.html.
 function applyStaticText() {
   const root = document.documentElement;
-  root.lang = LANG === "zh" ? "zh-Hans" : LANG;
+  root.lang = LANG === "zh" ? "zh-Hans" : LANG === "pt" ? "pt-BR" : LANG;
   root.dir = RTL_LANGS.has(LANG) ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });

@@ -118,8 +118,8 @@ const SCENES = {
       <rect class="an-piece p3 o" x="164" y="122" width="12" height="12" rx="3" fill="#F28C28"/>
     </g>
     <g class="an-knife">
-      <path class="o" d="M104 106 L176 106 L176 82 Q136 80 104 106 Z" fill="#E4ECEF"/>
-      <path d="M118 96 L170 92" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path class="o" d="M98 90 Q104 82 122 82 L176 82 L176 106 L126 106 Q106 106 98 90 Z" fill="#E4ECEF"/>
+      <path d="M116 88 L170 88" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       <rect class="o" x="174" y="84" width="46" height="16" rx="7" fill="#1B998B"/>
       <circle cx="188" cy="92" r="2.2" fill="#FFF3DC"/><circle cx="204" cy="92" r="2.2" fill="#FFF3DC"/>
     </g>
@@ -132,16 +132,19 @@ const SCENES = {
       <circle class="an-drop d2" cx="150" cy="90" r="3.5" fill="#F4B942"/>
       <circle class="an-drop d3" cx="122" cy="88" r="3" fill="#F4B942"/>
     </g>
-    <g class="an-whisk">
-      <rect class="o" x="113" y="4" width="14" height="44" rx="7" fill="#F26A4B"/>
-      <path d="M120 46 C92 70 98 112 120 112 C142 112 148 70 120 46" fill="none" stroke="${INK}" stroke-width="2.6"/>
-      <path d="M120 46 C104 72 108 108 120 108 C132 108 136 72 120 46" fill="none" stroke="${INK}" stroke-width="2.6"/>
-      <path d="M120 46 V110" stroke="${INK}" stroke-width="2.6"/>
-    </g>
     <path class="o" d="M36 96 Q120 196 204 96 Z" fill="#3FC1C9"/>
     <path d="M60 120 Q120 168 180 120" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>
     <ellipse class="o" cx="120" cy="96" rx="84" ry="11" fill="#FFF3DC"/>
-    <ellipse class="an-froth" cx="120" cy="99" rx="70" ry="7" fill="#F4B942"/>`,
+    <ellipse class="an-froth" cx="120" cy="99" rx="70" ry="7" fill="#F4B942"/>
+    <defs><clipPath id="whiskClip"><rect x="0" y="-40" width="240" height="141"/></clipPath></defs>
+    <g clip-path="url(#whiskClip)">
+      <g class="an-whisk">
+        <rect class="o" x="113" y="4" width="14" height="44" rx="7" fill="#F26A4B"/>
+        <path d="M120 46 C92 70 98 112 120 112 C142 112 148 70 120 46" fill="none" stroke="${INK}" stroke-width="2.6"/>
+        <path d="M120 46 C104 72 108 108 120 108 C132 108 136 72 120 46" fill="none" stroke="${INK}" stroke-width="2.6"/>
+        <path d="M120 46 V110" stroke="${INK}" stroke-width="2.6"/>
+      </g>
+    </g>`,
 
   blend: `
     <ellipse class="an-shadow" cx="120" cy="168" rx="62" ry="6"/>
@@ -238,12 +241,15 @@ const SCENES = {
 
   mix: `
     <ellipse class="an-shadow" cx="120" cy="166" rx="80" ry="7"/>
-    <g class="an-spoon"><rect class="o" x="116" y="10" width="10" height="82" rx="5" fill="#F26A4B"/><ellipse class="o" cx="121" cy="96" rx="11" ry="15" fill="#F26A4B"/></g>
     <path class="o" d="M36 96 Q120 196 204 96 Z" fill="#F4B942"/>
     <path d="M58 118 Q120 172 182 118" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".85"/>
     <ellipse class="o" cx="120" cy="96" rx="84" ry="11" fill="#FFF3DC"/>
     <ellipse cx="120" cy="99" rx="70" ry="7" fill="#F7A1A1"/>
-    <g transform="translate(120 99) scale(1 .22)"><g class="an-swirl"><path d="M0 0 C 20 -10 40 10 20 30 C -10 50 -50 20 -40 -10 C -30 -40 20 -50 50 -20" fill="none" stroke="#F26A4B" stroke-width="10" stroke-linecap="round"/></g></g>`,
+    <g transform="translate(120 99) scale(1 .22)"><g class="an-swirl"><path d="M0 0 C 20 -10 40 10 20 30 C -10 50 -50 20 -40 -10 C -30 -40 20 -50 50 -20" fill="none" stroke="#F26A4B" stroke-width="10" stroke-linecap="round"/></g></g>
+    <defs><clipPath id="mixClip"><rect x="0" y="-40" width="240" height="141"/></clipPath></defs>
+    <g clip-path="url(#mixClip)">
+      <g class="an-spoon"><rect class="o" x="116" y="10" width="10" height="82" rx="5" fill="#F26A4B"/><ellipse class="o" cx="121" cy="96" rx="11" ry="15" fill="#F26A4B"/></g>
+    </g>`,
 
   pour: `
     <ellipse class="an-shadow" cx="140" cy="168" rx="70" ry="6"/>

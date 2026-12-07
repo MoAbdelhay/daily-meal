@@ -11,7 +11,7 @@ const read = f => JSON.parse(readFileSync(f, "utf8"));
 const order = read(join(src, "names-order.json"));
 const ingredientsEn = [1, 2, 3, 4].flatMap(i => read(join(src, `ingredients-${i}.json`)));
 
-for (const code of ["ar", "fr", "hi", "ur", "ru", "it", "de", "nl", "ja", "zh"]) {
+for (const code of ["es", "pt", "ar", "fr", "hi", "ur", "ru", "it", "de", "nl", "ja", "zh"]) {
   const dir = join(root, "lang", "recipes", code);
   const files = [1, 2, 3, 4].flatMap(i => [join(dir, `names-${i}.json`), join(dir, `ingredients-${i}.json`)]);
   if (!files.every(existsSync)) { console.log(code, "not ready"); continue; }
