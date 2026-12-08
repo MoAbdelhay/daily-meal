@@ -42,8 +42,20 @@ function applyStaticText() {
 }
 
 // Recipe and ingredient names per language (lang/recipes/<code>.json), loaded only for the language in use.
-// Steps and ingredient amounts stay in English.
+// Cooking steps and amount lines are in a second, larger file (lang/recipes/<code>-steps.json).
 const RECIPE_TR = {};
+const STEP_TR = {};
+async function loadStepTranslations(code) {
+  if (code === "en" || STEP_TR[code]) return;
+  try {
+    const res = await fetch(`lang/recipes/${code}-steps.json`);
+    if (res.ok) STEP_TR[code] = await res.json();
+  } catch { /* offline or missing file: steps stay in English */ }
+}
+// Step n of a recipe / amount line k, in the current language when translated.
+const stepText = (r, n) => STEP_TR[LANG]?.[r.id]?.s[n] || r.steps[n];
+const amountText = (r, k) => STEP_TR[LANG]?.[r.id]?.i[k] || r.ingredients[k].t;
+const hasStepTr = r => Boolean(STEP_TR[LANG]?.[r.id]?.s.some(Boolean));
 async function loadRecipeTranslations(code) {
   if (code === "en" || RECIPE_TR[code]) return;
   try {
@@ -70,5 +82,6 @@ function setLang(code) {
   localStorage.setItem(LANG_KEY, code);
   applyStaticText();
   langListeners.forEach(fn => fn(code));
-  loadRecipeTranslations(code).then(() => { if (LANG === code && RECIPE_TR[code]) langListeners.forEach(fn => fn(code)); });
+  loadRecipeTranslations(code).then(() => { if (LANG === code && RECIPE_TR[code]) langListeners.forEach(fn => fn(code)); })
+    .then(() => loadStepTranslations(code)).then(() => { if (LANG === code && STEP_TR[code]) langListeners.forEach(fn => fn(code)); });
 }

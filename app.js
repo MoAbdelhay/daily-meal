@@ -717,15 +717,18 @@ function renderDetail(recipe) {
   const status = n => a.unsafe.includes(n) ? "unsafe" : a.staples.includes(n) ? "staple" : a.have.includes(n) ? "have" : "miss";
   const icon = { have: "✓", miss: "+", staple: "•", unsafe: "⚠" };
   const seen = new Set();
-  const rows = recipe.ingredients.filter(i => !seen.has(i.t) && seen.add(i.t)).map(i => {
+  const rows = recipe.ingredients.map((i, k) => [i, k]).filter(([i]) => !seen.has(i.t) && seen.add(i.t)).map(([i, k]) => {
     const s = status(i.n);
-    const tr = LANG !== "en" && ingName(i.n) !== i.n ? `<b class="ing-tr">${escapeHtml(ingName(i.n))}</b> ` : "";
-    return `<li class="ing-row ${s}"><span class="ing-icon">${icon[s]}</span><span>${tr}${escapeHtml(i.t)}</span></li>`;
+    const line = amountText(recipe, k);
+    // When only the name is translated, show it in bold before the English amount line.
+    const tr = LANG !== "en" && line === i.t && ingName(i.n) !== i.n ? `<b class="ing-tr">${escapeHtml(ingName(i.n))}</b> ` : "";
+    return `<li class="ing-row ${s}"><span class="ing-icon">${icon[s]}</span><span>${tr}${escapeHtml(line)}</span></li>`;
   }).join("");
 
-  const steps = recipe.steps.map(s => {
+  // The action icon comes from the English step; the text shown is the translation.
+  const steps = recipe.steps.map((s, n) => {
     const act = detectAction(s);
-    return `<li class="step"><span class="step-act" title="${t(`action.${act}.label`)}">${ACTION_EMOJI[act]}</span><span>${escapeHtml(s)}</span></li>`;
+    return `<li class="step"><span class="step-act" title="${t(`action.${act}.label`)}">${ACTION_EMOJI[act]}</span><span>${escapeHtml(stepText(recipe, n))}</span></li>`;
   }).join("");
 
   const photo = photoSource(recipe);
@@ -744,7 +747,7 @@ function renderDetail(recipe) {
       </div>
       ${recipeName(recipe) !== recipe.name ? `<p class="orig-name">${escapeHtml(recipe.name)}</p>` : ""}
       <div class="detail-meta"><span class="flag-i">${flag(recipe.cuisine)}</span> ${escapeHtml(cuisineName(recipe.cuisine))} · ${typeName(recipe.type)} · ${t("card.min", { n: recipe.time })} · ${t("detail.serves", { n: recipe.servings })}</div>
-      ${LANG !== "en" ? `<p class="lang-note">🌐 ${t("lang.recipeNote")}</p>` : ""}
+      ${LANG !== "en" && !hasStepTr(recipe) ? `<p class="lang-note">🌐 ${t("lang.recipeNote")}</p>` : ""}
       ${dietTags(recipe)}
       <button type="button" class="plan-add-btn glass" data-plan-add>${t("plan.add")}</button>
       ${rateRow(recipe)}
@@ -802,7 +805,7 @@ function renderCookStep(first = false) {
 
   els.cookCount.textContent = t("cook.stepOf", { n: step + 1, total });
   els.cookBar.style.width = `${((step + 1) / total) * 100}%`;
-  els.cookText.textContent = text;
+  els.cookText.textContent = stepText(recipe, step);
   els.cookTip.textContent = `💡 ${t(`action.${action}.tip`)}`;
   // The retro font draws "&" like "€", so the label uses "+".
   els.cookAction.innerHTML = `<span>${ACTION_EMOJI[action]}</span> ${escapeHtml(t(`action.${action}.label`).replace(" & ", " + "))}`;
@@ -1095,7 +1098,8 @@ initPlanner();
 applyStaticText();
 renderLanguageText();
 // Recipe names for a non-English language load in the background, then the screen redraws.
-loadRecipeTranslations(LANG).then(() => { if (RECIPE_TR[LANG]) langListeners.forEach(fn => fn(LANG)); });
+loadRecipeTranslations(LANG).then(() => { if (RECIPE_TR[LANG]) langListeners.forEach(fn => fn(LANG)); })
+  .then(() => loadStepTranslations(LANG)).then(() => { if (STEP_TR[LANG]) langListeners.forEach(fn => fn(LANG)); });
 const splashRecipe = RECIPES.find(r => r.id === "tabbouleh") || RECIPES.find(r => r.photo);
 document.querySelector(".splash-plate").innerHTML = photoHtml(splashRecipe);
 
@@ -1222,8 +1226,8 @@ els.views.cook.addEventListener("touchend", e => {
 els.share.addEventListener("click", async () => {
   if (!currentRecipe) return;
   const r = currentRecipe;
-  const text = `${recipeName(r)} (${cuisineName(r.cuisine)})\n\n${t("detail.shareIngredients")}:\n${r.ingredients.map(i => `• ${i.t}`).join("\n")}\n\n${t("detail.shareSteps")}:\n` +
-    r.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const text = `${recipeName(r)} (${cuisineName(r.cuisine)})\n\n${t("detail.shareIngredients")}:\n${r.ingredients.map((_, k) => `• ${amountText(r, k)}`).join("\n")}\n\n${t("detail.shareSteps")}:\n` +
+    r.steps.map((_, i) => `${i + 1}. ${stepText(r, i)}`).join("\n");
   try {
     if (navigator.share) await navigator.share({ title: recipeName(r), text });
     else { await navigator.clipboard.writeText(text); toast(t("detail.copied")); }
