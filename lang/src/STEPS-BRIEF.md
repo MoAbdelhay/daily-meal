@@ -26,6 +26,11 @@ First run `node lang/src/steps-check.js xx NN --todo` for each assigned chunk.
   never rewrite the existing steps-NN files). If the checker also reports duplicate or unknown lines,
   fix just those lines in the existing files.
 
+## Scratch files
+Other translators work at the same time and share the scratchpad folder. If you use any helper
+script or draft file, keep it in your own subfolder named `steps-xx` (your language code), e.g.
+`<scratchpad>/steps-fr/`, and never read or write scratch files outside it.
+
 ## How to translate
 - Natural, clear recipe language as a cookbook in that language would write it (imperative or the
   usual recipe form). Translate the full meaning; do not summarise, shorten or skip sentences.
