@@ -15,7 +15,7 @@ const chunks = fs.readdirSync(srcDir).filter(f => /^\d+\.tsv$/.test(f)).map(f =>
 
 const readTsv = file => fs.readFileSync(file, "utf8").replace(/^﻿/, "").split(/\r?\n/).filter(l => l.trim());
 const FRACTIONS = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8", "⅕": "1/5", "⅙": "1/6" };
-const numbers = s => (s.replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅕⅙]/g, f => ` ${FRACTIONS[f]}`).match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(",", ".")).sort().join(" ");
+const numbers = s => (s.replace(/&frac(\d)(\d);/g, " $1/$2").replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅕⅙]/g, f => ` ${FRACTIONS[f]}`).match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(",", ".")).sort().join(" ");
 
 let allOk = true;
 for (const n of chunks) {
