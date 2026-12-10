@@ -499,6 +499,8 @@ for (const r of [...mealdb, ...house, ...wikibooks]) {
   if (!r.cuisine) continue;
   // Israeli cuisine is excluded from Daily Meal by request.
   if (r.cuisine === "Israeli" || /\bisraeli\b/i.test(r.name)) continue;
+  // Dishes many users and store reviewers find upsetting (dog meat, shark fin, horse) are left out.
+  if (/\b(dog|shark fin|horse|cavallo)\b/i.test(r.name) && !/hot ?dog/i.test(r.name)) continue;
   const key = norm(r.name);
   if (!byName.has(key)) byName.set(key, r);
 }

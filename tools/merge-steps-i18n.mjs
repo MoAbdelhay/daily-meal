@@ -5,11 +5,19 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadRecipes, stepStrings } from "./extract-steps.mjs";
+import { loadRecipes } from "./extract-steps.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const recipes = loadRecipes();
-const ids = stepStrings(recipes);
+// Ids come from the frozen chunk files, so removing or reordering recipes never shifts them.
+const ids = new Map();
+const srcDir = join(root, "lang", "src", "steps");
+for (const f of readdirSync(srcDir).filter(f => /^\d+\.tsv$/.test(f))) {
+  for (const line of readFileSync(join(srcDir, f), "utf8").split(/\r?\n/)) {
+    const i = line.indexOf("\t");
+    if (i > 0) ids.set(line.slice(i + 1), Number(line.slice(0, i)));
+  }
+}
 
 for (const code of ["es", "pt", "ar", "fr", "hi", "ur", "ru", "it", "de", "nl", "ja", "zh"]) {
   const dir = join(root, "lang", "recipes", code);

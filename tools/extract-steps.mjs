@@ -35,6 +35,8 @@ export function chunkOf(ids) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  // Re-running renumbers every line and breaks existing translations; only do it before translating.
+  if (!process.argv.includes("--force")) { console.log("lang/src/steps already exists; pass --force to regenerate (this invalidates translations)"); process.exit(1); }
   const ids = stepStrings(loadRecipes());
   const chunks = chunkOf(ids);
   const dir = join(root, "lang", "src", "steps");
