@@ -6,6 +6,7 @@
 // Run:  node tools/build-recipes.mjs
 // Needs internet access. Takes a few minutes (requests are throttled to be polite).
 
+import { cleanText } from "./clean-text.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -513,7 +514,8 @@ const recipes = [...byName.values()].map(r => {
   const servingsHint = r._servings || (r.src === "house" ? 2 : null);
   const nutrition = estimateNutrition(r, servingsHint);
   const { _servings, ...rest } = r;
-  return { ...rest, id, ...nutrition, ingredients: r.ingredients.map(({ n, t }) => ({ n, t })) };
+  // Decode HTML entities and drop stray markup the sources left in the text.
+  return { ...rest, name: cleanText(r.name), steps: r.steps.map(cleanText), id, ...nutrition, ingredients: r.ingredients.map(({ n, t }) => ({ n, t: cleanText(t) })) };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
 const cuisines = {};
