@@ -812,10 +812,7 @@ function renderCookStep(first = false) {
   els.cookPrev.disabled = step === 0;
   els.cookNext.textContent = t(step === total - 1 ? "cook.finish" : "cook.next");
 
-  // Swap the animated scene with a small liquid "pop" transition.
-  els.cookStage.classList.remove("swap");
-  void els.cookStage.offsetWidth;
-  if (!first) els.cookStage.classList.add("swap");
+  // The scene is a still illustration of the step's action.
   els.cookScene.innerHTML = cookScene(action);
 
   stopTimer();

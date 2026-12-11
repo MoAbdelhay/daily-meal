@@ -6,7 +6,7 @@ I18N.en = {
   "lang.recipeNote": "Cooking steps and amounts are in English.",
 
   "splash.title": "Cook With What You Have",
-  "splash.text": "Tell us what's in your kitchen and Daily Meal finds recipes from {count} dishes across {cuisines} cuisines — with step-by-step animated guides.",
+  "splash.text": "Tell us what's in your kitchen and Daily Meal finds recipes from {count} dishes across {cuisines} cuisines — with step-by-step illustrated guides.",
   "splash.start": "Get Started",
 
   "home.kitchen": "Your kitchen",

@@ -5,7 +5,7 @@ I18N.ar = {
   "lang.recipeNote": "خطوات الطهي والمقادير باللغة الإنجليزية.",
 
   "splash.title": "اطبخ بما لديك",
-  "splash.text": "أخبرنا بما في مطبخك وسيجد لك Daily Meal وصفات من بين {count} طبقًا من {cuisines} مطبخًا — مع أدلة متحركة خطوة بخطوة.",
+  "splash.text": "أخبرنا بما في مطبخك وسيجد لك Daily Meal وصفات من بين {count} طبقًا من {cuisines} مطبخًا — مع أدلة مصوّرة خطوة بخطوة.",
   "splash.start": "ابدأ الآن",
 
   "home.kitchen": "مطبخك",

@@ -5,7 +5,7 @@ I18N.zh = {
   "lang.recipeNote": "烹饪步骤和用量为英文。",
 
   "splash.title": "有什么，做什么",
-  "splash.text": "告诉我们你厨房里有什么，Daily Meal 会从 {cuisines} 种菜系的 {count} 道菜中为你找到菜谱，并附有分步动画指导。",
+  "splash.text": "告诉我们你厨房里有什么，Daily Meal 会从 {cuisines} 种菜系的 {count} 道菜中为你找到菜谱，并附有分步图解指导。",
   "splash.start": "开始使用",
 
   "home.kitchen": "我的厨房",

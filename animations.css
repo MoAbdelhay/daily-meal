@@ -175,3 +175,43 @@
 @media (prefers-reduced-motion: reduce) {
   .atomic * { animation: none !important; }
 }
+
+/* ---------- Still images ----------
+   Cook Mode shows each action as a still illustration: nothing moves. Parts that the animations
+   used to fade in (steam, drops, sparks, the pouring stream) are drawn in a fixed, visible pose. */
+.scene *, .scene .atomic * { animation: none !important; transition: none !important; }
+
+.scene .an-steam path { opacity: 0.75; }
+.scene .an-steam .st2 { transform: translateY(-8px); }
+.scene .an-heat path { opacity: 0.8; }
+.scene .an-knife { transform: translateY(-4px) rotate(-8deg); }
+.scene .an-sparks { opacity: 0; }
+.scene .an-piece { opacity: 1; }
+.scene .an-whisk { transform: rotate(-14deg) translateX(-4px); }
+.scene .an-drop { opacity: 1; }
+.scene .an-drop.d2 { transform: translateY(-10px); }
+.scene .an-drop.d3 { transform: translateY(-18px); }
+.scene .an-pin { transform: translate(-10px, 3px); }
+.scene .an-dough { transform: scale(1.1, 0.85); }
+.scene .an-glow { opacity: 0.5; }
+.scene .an-smoke circle { opacity: 0.55; }
+.scene .an-smoke .s2 { transform: translateY(-14px) scale(1.2); }
+.scene .an-smoke .s3 { transform: translateY(-4px); }
+.scene .an-food .fd2 { transform: translateY(-9px) rotate(25deg); }
+.scene .an-sizzle { opacity: 0.9; }
+.scene .an-bubbles circle { opacity: 1; }
+.scene .an-bubbles .b2 { transform: translateY(-10px); }
+.scene .an-bubbles .b4 { transform: translateY(-6px) scale(0.8); }
+.scene .an-spoon { transform: translate(-16px, 2px) rotate(6deg); }
+.scene .an-jug { transform: rotate(32deg); }
+.scene .an-stream { opacity: 1; }
+.scene .an-fill { transform: scale(0.85, 1.2); }
+.scene .an-shaker { transform: rotate(-8deg); }
+.scene .an-grains circle { opacity: 1; }
+.scene .an-grains .g1 { transform: translate(-14px, 56px); } .scene .an-grains .g2 { transform: translate(0, 44px); }
+.scene .an-grains .g3 { transform: translate(12px, 34px); }  .scene .an-grains .g4 { transform: translate(-6px, 24px); }
+.scene .an-grains .g5 { transform: translate(8px, 14px); }   .scene .an-grains .g6 { transform: translate(0, 6px); }
+.scene .an-snow text { opacity: 1; }
+.scene .an-snow .sn2 { transform: translateY(26px); } .scene .an-snow .sn4 { transform: translateY(44px); }
+.scene .an-cloche { transform: translate(6px, -28px) rotate(10deg); }
+.scene .an-sparkle path { transform: scale(1); opacity: 1; }

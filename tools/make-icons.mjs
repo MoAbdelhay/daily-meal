@@ -2,7 +2,7 @@
 //   assets/icon-source.png  square icon (coral D with knife and fork on beige)
 //   assets/logo-full.png    full logo (the D plus "DAILY MEAL"), coral on transparent
 // @capacitor/assets then makes every Android and iOS size from the outputs.
-// Run: node tools/make-icons.mjs && npx capacitor-assets generate --android --ios --iconBackgroundColor "#EAD9C6" --splashBackgroundColor "#EAD9C6"
+// Run: npm run icons
 import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -41,8 +41,10 @@ const save = async (path, pipeline) => { await pipeline.toFile(path); console.lo
 
 // App icon: the supplied square icon, flattened onto beige (its edge pixels are partly transparent).
 await save(join(out, "icon-only.png"), sharp(iconSrc).flatten({ background: BEIGE }).resize(1024, 1024));
-// Android adaptive icon: the mark inside the safe zone, beige layer behind.
-await save(join(out, "icon-foreground.png"), await canvas(1024, CLEAR, mark, 400));
+// Android adaptive icon. @capacitor/assets insets this layer by 16.7% on each side (to 2/3 size), so
+// the mark is drawn at 750 of 1024 here and ends up about half the icon tall: as large as the round
+// safe zone allows (its corners just reach the 66% circle that every launcher shape keeps).
+await save(join(out, "icon-foreground.png"), await canvas(1024, CLEAR, mark, 750));
 await save(join(out, "icon-background.png"), sharp({ create: { width: 1024, height: 1024, channels: 4, background: BEIGE } }).png());
 // Launch screens: the full coral logo on beige.
 await save(join(out, "splash.png"), await canvas(2732, BEIGE, logoSrc, 1100));

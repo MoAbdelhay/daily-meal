@@ -853,3 +853,6 @@ a { color: inherit; }
 /* Recipe page in another language: the English name (steps are in English) and translated ingredient names. */
 .orig-name { margin: -4px 0 6px; font-size: 0.78rem; color: var(--muted); font-style: italic; }
 .ing-tr { font-weight: 700; margin-inline-end: 4px; }
+
+/* The top bubble was cut by the status bar on Android and read as an arch; the welcome screen keeps only the lower one. */
+.splash-bubble.b1 { display: none; }

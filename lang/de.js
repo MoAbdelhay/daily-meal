@@ -5,7 +5,7 @@ I18N.de = {
   "lang.recipeNote": "Zubereitungsschritte und Mengen sind auf Englisch.",
 
   "splash.title": "Koch mit dem, was du hast",
-  "splash.text": "Sag uns, was in deiner Küche ist, und Daily Meal findet Rezepte aus {count} Gerichten von {cuisines} Küchen — mit animierten Schritt-für-Schritt-Anleitungen.",
+  "splash.text": "Sag uns, was in deiner Küche ist, und Daily Meal findet Rezepte aus {count} Gerichten von {cuisines} Küchen — mit illustrierten Schritt-für-Schritt-Anleitungen.",
   "splash.start": "Los geht's",
 
   "home.kitchen": "Deine Küche",

@@ -21,8 +21,8 @@ Add the ingredients you have, and Daily Meal ranks more than 2,200 recipes by ho
 🌍 128 CUISINES
 Italian, American, Indian, Mexican, Sudanese, Thai, Moroccan and more, each with real food photos. You can search by dish, ingredient or cuisine.
 
-▶️ ANIMATED COOK MODE
-Follow each recipe step by step with playful animated guides, built-in timers that ring and vibrate, and a screen that stays on while you cook.
+▶️ ILLUSTRATED COOK MODE
+Follow each recipe step by step with playful illustrated guides, built-in timers that ring and vibrate, and a screen that stays on while you cook.
 
 🥗 DIETS AND ALLERGIES
 Choose vegetarian, vegan, pescatarian, gluten-free, dairy-free or no pork and alcohol. You can also pick a plan: keto, low-carb, high-protein, low-calorie or paleo. Mark allergies such as nuts, gluten, dairy, eggs, fish, shellfish, soy or sesame, and recipes that don't fit are hidden everywhere in the app.

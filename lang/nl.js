@@ -5,7 +5,7 @@ I18N.nl = {
   "lang.recipeNote": "Bereidingsstappen en hoeveelheden zijn in het Engels.",
 
   "splash.title": "Kook met wat je hebt",
-  "splash.text": "Vertel ons wat er in je keuken ligt en Daily Meal vindt recepten uit {count} gerechten van {cuisines} keukens — met geanimeerde stap-voor-stapgidsen.",
+  "splash.text": "Vertel ons wat er in je keuken ligt en Daily Meal vindt recepten uit {count} gerechten van {cuisines} keukens — met geïllustreerde stap-voor-stapgidsen.",
   "splash.start": "Aan de slag",
 
   "home.kitchen": "Jouw keuken",

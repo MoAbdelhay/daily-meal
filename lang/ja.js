@@ -5,7 +5,7 @@ I18N.ja = {
   "lang.recipeNote": "調理手順と分量は英語で表示されます。",
 
   "splash.title": "家にあるもので料理しよう",
-  "splash.text": "キッチンにある食材を教えてください。Daily Mealが{cuisines}種類の料理ジャンル、{count}品の中からレシピを探し、アニメーション付きの手順でご案内します。",
+  "splash.text": "キッチンにある食材を教えてください。Daily Mealが{cuisines}種類の料理ジャンル、{count}品の中からレシピを探し、イラスト付きの手順でご案内します。",
   "splash.start": "はじめる",
 
   "home.kitchen": "あなたのキッチン",

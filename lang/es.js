@@ -5,7 +5,7 @@ I18N.es = {
   "lang.recipeNote": "Los pasos y las cantidades están en inglés.",
 
   "splash.title": "Cocina con lo que tienes",
-  "splash.text": "Dinos qué hay en tu cocina y Daily Meal encuentra recetas entre {count} platos de {cuisines} cocinas — con guías animadas paso a paso.",
+  "splash.text": "Dinos qué hay en tu cocina y Daily Meal encuentra recetas entre {count} platos de {cuisines} cocinas — con guías ilustradas paso a paso.",
   "splash.start": "Empezar",
 
   "home.kitchen": "Tu cocina",
