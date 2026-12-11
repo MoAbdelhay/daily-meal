@@ -19,7 +19,8 @@ on:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    # GitHub's Xcode 27 Mac image: from April 2027 Apple only accepts builds made with the iOS 27 SDK.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
 
