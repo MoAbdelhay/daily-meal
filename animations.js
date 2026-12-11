@@ -253,7 +253,7 @@ const SCENES = {
 
   pour: `
     <ellipse class="an-shadow" cx="140" cy="168" rx="70" ry="6"/>
-    <path class="an-stream" d="M92 66 Q104 96 134 132" fill="none" stroke="#3FC1C9" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 8"/>
+    <path class="an-stream" d="M127 55 Q139 78 139 128" fill="none" stroke="#3FC1C9" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 8"/>
     <g class="an-jug">
       <path d="M40 40 Q22 44 24 62 Q26 78 42 78" fill="none" stroke="${INK}" stroke-width="5"/>
       <path class="o" d="M40 30 L92 30 L98 40 L90 44 L86 96 Q86 104 78 104 L48 104 Q40 104 40 96 Z" fill="rgba(220,245,245,.75)"/>
